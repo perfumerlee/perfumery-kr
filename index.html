@@ -465,7 +465,33 @@
     .cx-outline-link,.cx-solid-link{display:inline-flex;align-items:center;justify-content:center;padding:12px 15px;font-size:13px;font-weight:700;text-decoration:none;border:1px solid #292824}
     .cx-outline-link{color:#292824}.cx-solid-link{background:#292824;color:#fff}
     @media(max-width:640px){.cx-path{padding:24px 21px}.cx-path-media{margin:-24px -21px 20px}.cx-path-media img{height:220px}.cx-path h3{margin-top:17px}.cx-proof{min-height:140px}}
-  </style>
+  
+    /* Behind the Scent: conversion-oriented anonymous editorial stories */
+    .cx-stories-head{display:grid;gap:22px;grid-template-columns:1.25fr .75fr;align-items:end;border-top:1px solid #d9d3c9;padding:42px 0 27px}
+    .cx-stories-head h2{font-size:clamp(30px,4.2vw,54px);line-height:1.17;font-weight:800;letter-spacing:-.05em;margin:14px 0 0;color:#242320}
+    .cx-stories-intro{padding-bottom:5px}.cx-stories-intro p{font-size:15px;line-height:1.85;color:#48443e;margin:0}.cx-stories-intro span{display:block;margin-top:12px;font-size:12px;line-height:1.7;color:#777166}
+    .cx-story-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+    .cx-story{min-width:0;background:#fbfaf7;border:1px solid #dedbd4;display:flex;flex-direction:column}
+    .cx-story-visual{position:relative;background:#eae5db;aspect-ratio:1.35;overflow:hidden;margin:0}
+    .cx-story-visual img{display:block;width:100%;height:100%;object-fit:cover}
+    .cx-story-visual figcaption{position:absolute;left:14px;bottom:14px;background:rgba(23,22,20,.82);color:#fff;font-size:9px;font-weight:700;letter-spacing:.095em;padding:8px 11px}
+    .cx-story-body{padding:24px;display:flex;flex-direction:column;flex:1}
+    .cx-story-kicker{color:#797166;font-size:10px;letter-spacing:.09em;font-weight:750;margin:0 0 18px}
+    .cx-story-body h3{font-size:clamp(21px,1.8vw,25px);line-height:1.35;font-weight:800;letter-spacing:-.045em;min-height:70px;margin:0}
+    .cx-story-body>p:not(.cx-story-kicker){font-size:14px;line-height:1.78;color:#696258;margin:15px 0 18px}
+    .cx-story-details{margin-top:auto;border-top:1px solid #dedbd4;border-bottom:1px solid #dedbd4;padding:12px 0}
+    .cx-story-details summary{display:flex;justify-content:space-between;align-items:center;cursor:pointer;list-style:none;font-size:13px;font-weight:700;color:#343029}
+    .cx-story-details summary::-webkit-details-marker{display:none}
+    .cx-story-details[open] summary span{transform:rotate(45deg)}
+    .cx-story-details ol{margin:14px 0 9px 18px;padding:0;font-size:12px;line-height:2;color:#4f4a43}
+    .cx-story-details p{font-size:11px;line-height:1.6;color:#817970}
+    .cx-story-cta{display:flex;justify-content:space-between;align-items:center;text-align:left;width:100%;padding:15px 0 0;background:transparent;font-size:13px;font-weight:800;color:#292721;cursor:pointer}
+    .cx-story-cta:hover{text-decoration:underline;text-underline-offset:4px}
+    .cx-story-footer{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0 0}
+    .cx-story-footer p{margin:0;font-size:12px;color:#787167}.cx-story-footer a{color:#292721;font-weight:700;font-size:13px;text-decoration:underline;text-underline-offset:4px}
+    @media(max-width:950px){.cx-stories-head{grid-template-columns:1fr}.cx-story-grid{grid-template-columns:1fr 1fr}.cx-story:last-child{grid-column:1/-1}.cx-story-body h3{min-height:0}}
+    @media(max-width:600px){.cx-story-grid{grid-template-columns:1fr}.cx-story:last-child{grid-column:auto}.cx-story-visual{aspect-ratio:1.55}.cx-story-body{padding:22px}.cx-stories-head{padding-top:33px}.cx-story-footer{align-items:flex-start;flex-direction:column}}
+</style>
 </head>
 
 <body class="font-sans text-ink antialiased">
@@ -551,6 +577,89 @@
     </div>
   </section>
 
+
+<!-- BEHIND THE SCENT: anonymized production insights, not identified customer case studies -->
+<section id="behind-the-scent" class="cx-stories mx-auto max-w-[1320px] px-5 pb-14 lg:px-8 lg:pb-20" aria-labelledby="cx-stories-title">
+  <div class="cx-stories-head">
+    <div>
+      <p class="text-[11px] font-semibold uppercase tracking-[.18em] text-muted">ILLVII / BEHIND THE SCENT</p>
+      <h2 id="cx-stories-title">다른 브랜드의 향수는<br>어떤 과정을 거쳐 만들어질까요?</h2>
+    </div>
+    <div class="cx-stories-intro">
+      <p>향 선정부터 충진·조립, 패키지까지. 실제 제조 경험에서 고객이 궁금해할 만한 과정을 골라 소개합니다.</p>
+      <span>고객사의 브랜드명·처방·미공개 프로젝트 자료는 공개하지 않습니다.</span>
+    </div>
+  </div>
+  <div class="cx-story-grid">
+    <article class="cx-story">
+      <figure class="cx-story-visual">
+        <img src="/assets/manufacturing/hero-production.webp" loading="lazy" decoding="async" width="961" height="961" alt="향수 용기가 정렬된 실제 제조 현장 사진">
+        <figcaption>ACTUAL MANUFACTURING ARCHIVE</figcaption>
+      </figure>
+      <div class="cx-story-body">
+        <p class="cx-story-kicker">01 / SMALL-BATCH MANUFACTURING</p>
+        <h3>작은 향수도, 하나씩 만드는 데는 순서가 있습니다.</h3>
+        <p>용기 준비에서 충진·부품 조립, 포장까지. 소량 향수 생산을 의뢰할 때 알아두면 좋은 과정을 살펴보세요.</p>
+        <details class="cx-story-details">
+          <summary>제작 과정 엿보기 <span aria-hidden="true">+</span></summary>
+          <ol>
+            <li>용기와 원부자재 규격 확인</li>
+            <li>내용물 충진·부품 조립 조건 검토</li>
+            <li>포장 및 품질 확인 항목 협의</li>
+          </ol>
+          <p>실제 공정 사진을 바탕으로 정리한 제조 유형 안내이며, 특정 고객 프로젝트의 상세 이력은 아닙니다.</p>
+        </details>
+        <button class="cx-story-cta" type="button" data-cx-inquiry="small">비슷한 제품 제작 문의하기 <span aria-hidden="true">↗</span></button>
+      </div>
+    </article>
+    <article class="cx-story">
+      <figure class="cx-story-visual">
+        <img src="/assets/brand-experience/holimus-packaging.webp" loading="lazy" decoding="async" width="380" height="285" alt="일비 자체 브랜드에서 제작했던 향수 단상자 제품">
+        <figcaption>OWN BRAND / PACKAGING EXPERIENCE</figcaption>
+      </figure>
+      <div class="cx-story-body">
+        <p class="cx-story-kicker">02 / BRAND PRODUCT DEVELOPMENT</p>
+        <h3>향을 고른 다음, 어떻게 브랜드 제품이 될까요?</h3>
+        <p>브랜드 방향에 맞는 향 선정, 용기 구성, 라벨과 전용 패키지까지. 제품화 단계에서 무엇을 정해야 할까요?</p>
+        <details class="cx-story-details">
+          <summary>제품화 과정 엿보기 <span aria-hidden="true">+</span></summary>
+          <ol>
+            <li>향의 방향 및 샘플 선정</li>
+            <li>기성 용기·캡·라벨 사양 결정</li>
+            <li>단상자·조립·포장 범위 협의</li>
+          </ol>
+          <p>사진은 제로톤 자체 브랜드의 실제 패키지 경험을 보여줍니다. 외부 고객의 턴키 납품 사례로 표시하지 않습니다.</p>
+        </details>
+        <button class="cx-story-cta" type="button" data-cx-inquiry="turnkey">내 브랜드도 턴키로 문의하기 <span aria-hidden="true">↗</span></button>
+      </div>
+    </article>
+    <article class="cx-story">
+      <figure class="cx-story-visual">
+        <img src="/assets/manufacturing/03-pump-assembly.webp" loading="lazy" decoding="async" width="900" height="675" alt="향수 제조 과정의 분사 펌프 조립 작업 사진">
+        <figcaption>ACTUAL PROCESS / ASSEMBLY</figcaption>
+      </figure>
+      <div class="cx-story-body">
+        <p class="cx-story-kicker">03 / SUPPLIED-MATERIALS OEM</p>
+        <h3>향료와 용기는 준비했는데, 생산만 맡길 수 있을까요?</h3>
+        <p>고객이 준비한 원부자재가 있다면 사양 확인부터 충진·조립 가능 범위를 검토할 수 있습니다.</p>
+        <details class="cx-story-details">
+          <summary>OEM 생산 과정 엿보기 <span aria-hidden="true">+</span></summary>
+          <ol>
+            <li>사급 원부자재 및 수량 확인</li>
+            <li>충진·조립 적합성과 공정 확인</li>
+            <li>품질검사·포장·납품 조건 협의</li>
+          </ol>
+          <p>공개 가능한 공정 중심의 제조 방식 안내입니다. 개별 고객의 계약 조건이나 브랜드 정보는 포함하지 않습니다.</p>
+        </details>
+        <button class="cx-story-cta" type="button" data-cx-inquiry="production">사급 OEM 생산 문의하기 <span aria-hidden="true">↗</span></button>
+      </div>
+    </article>
+  </div>
+  <div class="cx-story-footer">
+    <p>고객의 제품은 보호하고, 제작 판단에 도움이 되는 경험만 공유합니다.</p>
+    <a href="/manufacturing/">더 많은 실제 제조 공정 보기 <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
 
 <!-- INQUIRY PATHWAYS: helpful decisions before consultation -->
 <section id="production-options" class="mx-auto max-w-[1320px] px-5 pb-12 lg:px-8 lg:pb-16" aria-labelledby="production-options-title">
