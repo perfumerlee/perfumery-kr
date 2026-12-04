@@ -1162,7 +1162,7 @@
           <label for="message" class="mb-2 block text-xs text-white/40">제품에 대해 알려주세요</label>
           <textarea id="message" name="message" rows="4" maxlength="500"
             class="w-full resize-y border-0 bg-transparent p-0 text-white placeholder:text-white/25 focus:ring-0"
-            placeholder="예: 포근한 우디 계열의 30ml 향수 100개 / 12월 초 출시 희망"></textarea>
+            aria-label="제품에 대해 알려주세요"></textarea>
           <div class="mt-2 flex items-center justify-between gap-4">
             <p class="text-xs text-white/30">선택 입력 · 최대 500자</p>
             <p id="messageCount" class="text-xs text-white/30">0 / 500</p>
@@ -1730,20 +1730,12 @@
 
 <script id="cx-inquiry-handler">
 (function(){
-  var prompts={
-    turnkey:'[턴키 향수 제작 문의] 향 선정·개발부터 용기/라벨/단상자, 충진·포장까지 필요한 범위를 상담하고 싶습니다. 현재 준비된 내용: ',
-    production:'[사급 원부자재 OEM 생산 문의] 향료/용기 등 일부 원부자재를 준비했습니다. 충진·조립·포장 가능 범위와 공임을 상담하고 싶습니다. 준비 자재: ',
-    solid:'[다양한 향 제품 형태 문의] 스프레이 향수 외에 고체향수/밤 타입, 롤온, 미니 향수 등 원하는 제품 형태의 제작 가능 범위와 용기 및 제형 조건을 상담하고 싶습니다. 희망 제품 형태: ',
-    small:'[소량 향수 브랜드 시작 문의] 50~100개 등 작은 수량부터 향과 용기, 패키지의 제작 방식과 예상 비용을 상담하고 싶습니다. 제품 컨셉: '
-  };
   document.addEventListener('DOMContentLoaded',function(){
     document.querySelectorAll('[data-cx-inquiry]').forEach(function(button){
       button.addEventListener('click',function(){
-        var kind=button.getAttribute('data-cx-inquiry');
-        var message=document.getElementById('message');
         var contact=document.getElementById('contact');
-        if(!contact||!message||!prompts[kind])return;
-        if(!message.value.trim())message.value=prompts[kind];
+        if(!contact)return;
+        // Keep the consultation message field empty until the visitor types.
         contact.scrollIntoView({behavior:'smooth',block:'start'});
         var first=document.getElementById('name');
         if(first&&window.matchMedia('(min-width: 768px)').matches){
