@@ -440,6 +440,9 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
+  <!-- Approved public case archive (no private CRM access) -->
+  <link rel="stylesheet" href="/assets/project-archive.css">
+  <script src="/assets/project-archive.js" defer></script>
 </head>
 
 <body class="font-sans text-ink antialiased">
@@ -451,6 +454,7 @@
       <span class="hidden border-l border-line pl-3 text-[10px] font-semibold tracking-[.16em] text-muted sm:inline">SINCE 2014</span>
     </div>
     <div class="flex items-center gap-6">
+      <a href="/projects/" class="hidden text-sm text-muted md:block">제작 사례</a>
       <a href="#service" class="hidden text-sm text-muted md:block">제작 범위</a>
       <a href="#process" class="hidden text-sm text-muted md:block">진행 과정</a>
       <a href="#contact" class="bg-ink px-4 py-2.5 text-sm font-semibold text-white">제작 상담</a>
@@ -626,6 +630,22 @@
       </p>
     </div>
   </section>
+
+<!-- PROJECT ARCHIVE -->
+<section class="pa-section" id="project-archive" aria-labelledby="pa-home-heading">
+  <div class="pa-wrap">
+    <div class="pa-top">
+      <div>
+        <p class="pa-eyebrow">ILLVII / THE WORK BEHIND THE SCENT</p>
+        <h2 class="pa-title" id="pa-home-heading">어떤 향수를 만들 수 있을까요?<br>실제 작업의 기록으로 답합니다.</h2>
+        <p class="pa-copy">향 개발부터 충진·패키지까지. 제작 조건과 실제 수행한 과정을 사례별로 정리합니다. 고객사의 기밀은 보호하고, 공개가 허용된 제조 경험만 소개합니다.</p>
+      </div>
+      <a class="pa-link" href="/projects/">프로젝트 아카이브 살펴보기 ↗</a>
+    </div>
+    <div class="pa-grid" data-pa-home aria-live="polite"></div>
+    <div class="pa-foot"><p>프로젝트는 진행 단계와 실제 수행 범위가 서로 다를 수 있으며, 확인된 사실만 게시합니다.</p><a class="pa-cta" href="#contact">내 조건으로 제작 문의하기</a></div>
+  </div>
+</section>
 
 <!-- INTRO -->
   <section class="mx-auto max-w-[1320px] px-5 py-16 lg:px-8 lg:py-24">
