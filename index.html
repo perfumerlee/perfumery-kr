@@ -515,7 +515,7 @@
   <style id="fx-formats-style">
     .fx-shell{display:grid;grid-template-columns:.76fr 1.24fr;background:#ede9e2;overflow:hidden}
     .fx-photo{position:relative;margin:0;min-height:470px;display:flex;align-items:center;justify-content:center;background:#e1d6c8}
-    .fx-photo img{width:60%;height:75%;max-width:310px;max-height:410px;object-fit:contain;filter:none!important;backdrop-filter:none!important}
+    .fx-photo img{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;filter:none!important;backdrop-filter:none!important}
     .fx-photo figcaption{position:absolute;left:22px;bottom:20px;font-size:10px;color:#5d544b;font-weight:750;letter-spacing:.1em}
     .fx-info{padding:45px clamp(24px,4vw,60px);display:flex;flex-direction:column;justify-content:center}
     .fx-info h2{font-size:clamp(30px,3.7vw,49px);font-weight:850;letter-spacing:-.055em;line-height:1.18;margin:15px 0}
@@ -525,8 +525,8 @@
     .fx-note{font-size:11px;line-height:1.8;color:#80766b;margin:15px 0 0}
     .fx-cta{margin-top:20px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:15px;background:#282420;color:#fff;font-size:13px;font-weight:750;cursor:pointer;text-align:left}
     .fx-cta:hover{background:#51463d}
-    @media(max-width:780px){.fx-shell{grid-template-columns:1fr}.fx-photo{min-height:300px}.fx-photo img{height:270px;width:auto}.fx-info{padding:28px 21px}.fx-types{grid-template-columns:1fr 1fr}}
-    @media(max-width:410px){.fx-types{grid-template-columns:1fr}.fx-photo{min-height:260px}.fx-photo img{height:220px}}
+    @media(max-width:780px){.fx-shell{grid-template-columns:1fr}.fx-photo{min-height:300px}.fx-photo img{height:300px;width:100%}.fx-info{padding:28px 21px}.fx-types{grid-template-columns:1fr 1fr}}
+    @media(max-width:410px){.fx-types{grid-template-columns:1fr}.fx-photo{min-height:260px}.fx-photo img{height:260px}}
   </style>
 </head>
 
@@ -627,19 +627,19 @@
     <div class="cx-showcase-grid">
       <article class="cx-showcase-card">
         <figure>
-          <img src="/assets/portfolio/blush-original.webp" alt="BLUSH 브랜드 향수 완제품 원본 사진" width="360" height="540" loading="lazy" decoding="async">
+          <img src="/assets/capabilities/product-package.jpg" alt="향수 완제품 및 패키지 제품 사진" width="960" height="720" loading="lazy" decoding="async">
           <figcaption><strong>브랜드 향수</strong><span>향 선정 · 용기 · 완제품 디자인</span></figcaption>
         </figure>
       </article>
       <article class="cx-showcase-card">
         <figure>
-          <img src="/assets/portfolio/amkina-original.webp" alt="AMKINA 브랜드 향수 완제품 원본 사진" width="400" height="500" loading="lazy" decoding="async">
+          <img src="/assets/manufacturing/archive-packaged-product.webp" alt="향수 제품화 및 패키지 생산 아카이브" width="960" height="720" loading="lazy" decoding="async">
           <figcaption><strong>브랜드 제품화</strong><span>제품 사양 · 충진 · 조립</span></figcaption>
         </figure>
       </article>
       <article class="cx-showcase-card">
         <figure>
-          <img src="/assets/brand-experience/holimus-packaging.webp" alt="HOLIMUS 향수와 패키지 실제 제품 사진" width="380" height="285" loading="lazy" decoding="async">
+          <img src="/assets/capabilities/product-purple.jpg" alt="향수 완제품 및 브랜드 패키지 연출 사진" width="960" height="720" loading="lazy" decoding="async">
           <figcaption><strong>패키지까지 완성</strong><span>라벨 · 단상자 · 기프트 구성</span></figcaption>
         </figure>
       </article>
@@ -683,7 +683,7 @@
     </article>
     <article class="cx-story">
       <figure class="cx-story-visual">
-        <img src="/assets/portfolio/blush-original.webp" loading="lazy" decoding="async" width="360" height="540" alt="BLUSH 향수 실제 완제품 연출 사진">
+        <img src="/assets/capabilities/product-package.jpg" loading="lazy" decoding="async" width="960" height="720" alt="향수 완제품과 패키지 사진">
         <figcaption>BRAND PRODUCT / FINISHED PERFUME</figcaption>
       </figure>
       <div class="cx-story-body">
@@ -734,8 +734,8 @@
 <section id="product-formats" class="mx-auto max-w-[1320px] px-5 pb-14 lg:px-8 lg:pb-20" aria-labelledby="format-title">
   <div class="fx-shell">
     <figure class="fx-photo">
-      <img src="/assets/portfolio/solid-compact-original.webp" alt="블러쉬의 베이지색 컴팩트형 브랜드 제품 실물 사진, 모노그램이 보이는 상태" width="208" height="312" loading="lazy" decoding="async">
-      <figcaption>BRAND PRODUCT IMAGE · ORIGINAL LOGO</figcaption>
+      <img src="/assets/capabilities/room-fragrance.jpg" alt="스프레이 외 다양한 향 제품 형태를 보여주는 제품 사진" width="960" height="720" loading="lazy" decoding="async">
+      <figcaption>PRODUCT FORMAT / VISUAL REFERENCE</figcaption>
     </figure>
     <div class="fx-info">
       <p class="text-[11px] font-semibold uppercase tracking-[.18em] text-muted">BEYOND THE SPRAY</p>
@@ -747,7 +747,7 @@
         <div><strong>고체향수 · 밤 타입</strong><span>제형 안정성 · 용기 적합성 · 제조 가능 범위 별도 검토</span></div>
         <div><strong>패키지 · 기프트</strong><span>기성 용기 커스터마이징 · 라벨 · 단상자</span></div>
       </div>
-      <p class="fx-note">사진은 실제 브랜드 제품의 형태를 보여주는 자료입니다. 고체향수의 제조 실적 또는 일괄 제작 가능성을 보증하는 의미는 아니며, 제품별 사양을 확인한 후 안내합니다.</p>
+      <p class="fx-note">사진은 향 제품 형태를 설명하는 참고 이미지입니다. 고체향수의 제조 실적 또는 일괄 제작 가능성을 보증하는 의미는 아니며, 제품별 사양을 확인한 후 안내합니다.</p>
       <button class="fx-cta" type="button" data-cx-inquiry="solid">다양한 형태의 향 제품 제작 상담하기 <span aria-hidden="true">↗</span></button>
     </div>
   </div>
@@ -764,7 +764,7 @@
   </div>
   <div class="mt-6 grid gap-3 md:grid-cols-3">
     <article class="cx-path">
-      <figure class="cx-path-media"><img src="/assets/brand-experience/holimus-packaging.webp" width="380" height="285" loading="lazy" decoding="async" alt="제로톤 자체 브랜드 HOLIMUS 향수 단상자 제품화 사진"><figcaption>자체 브랜드 · 패키지 제작 경험</figcaption></figure>
+      <figure class="cx-path-media"><img src="/assets/manufacturing/archive-packaged-product.webp" width="960" height="720" loading="lazy" decoding="async" alt="향수 패키지 제품화 및 포장 사진"><figcaption>패키지 · 제품화 이미지</figcaption></figure>
       <span class="cx-path-no">01 / TURNKEY</span>
       <h3>향부터 완제품까지<br>맡기고 싶어요</h3>
       <p>향 선정·개발부터 용기와 라벨, 단상자, 충진·포장까지 필요한 작업 범위를 함께 검토합니다.</p>
@@ -772,7 +772,7 @@
       <button type="button" class="cx-path-action" data-cx-inquiry="turnkey">턴키 제작 상담하기 <span aria-hidden="true">↗</span></button>
     </article>
     <article class="cx-path">
-      <figure class="cx-path-media"><img src="/assets/portfolio/amkina-original.webp" width="400" height="500" loading="lazy" decoding="async" alt="AMKINA 향수 완제품 사진"><figcaption>실제 브랜드 완제품 · 제품화 사진</figcaption></figure>
+      <figure class="cx-path-media"><img src="/assets/manufacturing/archive-finished-purple.webp" width="960" height="720" loading="lazy" decoding="async" alt="향수 생산 완제품 아카이브 사진"><figcaption>완제품 · 제조 아카이브</figcaption></figure>
       <span class="cx-path-no">02 / OEM MANUFACTURING</span>
       <h3>향료와 용기는 있어요.<br>생산을 맡기고 싶어요</h3>
       <p>사급 원부자재의 사양과 수량을 확인하고 충진·조립·포장 등 가능한 제조 공정을 검토합니다.</p>
@@ -780,7 +780,7 @@
       <button type="button" class="cx-path-action" data-cx-inquiry="production">OEM 생산 상담하기 <span aria-hidden="true">↗</span></button>
     </article>
     <article class="cx-path">
-      <figure class="cx-path-media"><img src="/assets/brand-experience/perfume-pick.webp" width="300" height="300" loading="lazy" decoding="async" alt="제로톤 자체 브랜드 PERFUME PICK 향수 제품 사진"><figcaption>자체 브랜드 · 완제품 제작 경험</figcaption></figure>
+      <figure class="cx-path-media"><img src="/assets/capabilities/product-purple.jpg" width="960" height="720" loading="lazy" decoding="async" alt="향수 소량 제작 완제품 사진"><figcaption>소량 제작 · 완제품 이미지</figcaption></figure>
       <span class="cx-path-no">03 / SMALL BATCH</span>
       <h3>처음이라<br>소량부터 시작하고 싶어요</h3>
       <p>최소 50개부터, 향과 용기·패키지의 준비 상태에 따라 초도 제작에 필요한 단계와 비용을 안내합니다.</p>
