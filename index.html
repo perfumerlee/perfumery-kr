@@ -493,6 +493,25 @@
     @media(max-width:600px){.cx-story-grid{grid-template-columns:1fr}.cx-story:last-child{grid-column:auto}.cx-story-visual{aspect-ratio:1.55}.cx-story-body{padding:22px}.cx-stories-head{padding-top:33px}.cx-story-footer{align-items:flex-start;flex-direction:column}}
 </style>
 
+
+  <style id="cx-showcase-20261204">
+    .cx-showcase{padding-bottom:64px}
+    .cx-showcase-heading{display:flex;justify-content:space-between;align-items:end;gap:24px;padding:0 0 23px}
+    .cx-showcase-heading h2{font-size:clamp(28px,3.5vw,46px);font-weight:850;letter-spacing:-.055em;line-height:1.2;margin:12px 0 0}
+    .cx-showcase-heading p{font-size:13px;color:#6d665e;max-width:350px;line-height:1.8}
+    .cx-showcase-grid{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:12px}
+    .cx-showcase-card{position:relative;min-width:0;background:#e8e2d9;overflow:hidden}
+    .cx-showcase-card figure{margin:0;position:relative;height:390px;overflow:hidden}
+    .cx-showcase-card img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;filter:none!important;transition:transform .4s ease}
+    .cx-showcase-card:hover img{transform:scale(1.025)}
+    .cx-showcase-card figcaption{position:absolute;inset:auto 0 0;color:#fff;padding:44px 21px 21px;background:linear-gradient(transparent,rgba(0,0,0,.77))}
+    .cx-showcase-card figcaption strong{display:block;font-size:20px;letter-spacing:-.025em}
+    .cx-showcase-card figcaption span{display:block;margin-top:7px;font-size:12px;color:#f0ede8}
+    .cx-showcase-link{display:inline-block;font-size:13px;font-weight:750;color:#292721;text-decoration:underline;text-underline-offset:4px;margin-top:20px}
+    @media(max-width:850px){.cx-showcase-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cx-showcase-card:first-child{grid-column:1/-1}.cx-showcase-card figure{height:310px}.cx-showcase-card:first-child figure{height:330px}}
+    @media(max-width:600px){.cx-showcase{padding-bottom:45px}.cx-showcase-heading{display:block}.cx-showcase-heading p{margin-top:13px}.cx-showcase-grid{gap:9px}.cx-showcase-card figure{height:235px}.cx-showcase-card:first-child figure{height:300px}.cx-showcase-card figcaption{padding:35px 13px 14px}.cx-showcase-card figcaption strong{font-size:16px}.cx-showcase-card figcaption span{font-size:11px}}
+  </style>
+
   <style id="fx-formats-style">
     .fx-shell{display:grid;grid-template-columns:.76fr 1.24fr;background:#ede9e2;overflow:hidden}
     .fx-photo{position:relative;margin:0;min-height:470px;display:flex;align-items:center;justify-content:center;background:#e1d6c8}
@@ -594,6 +613,39 @@
     </div>
   </section>
 
+
+
+  <!-- SELECTED BRAND PRODUCT SHOWCASE: explicitly excludes BAERIEL -->
+  <section id="brand-showcase" class="cx-showcase mx-auto max-w-[1320px] px-5 lg:px-8" aria-labelledby="brand-showcase-title">
+    <div class="cx-showcase-heading">
+      <div>
+        <p class="text-[11px] font-semibold uppercase tracking-[.18em] text-muted">REAL PRODUCTS / REAL POSSIBILITIES</p>
+        <h2 id="brand-showcase-title">아이디어가 실제 제품이 되는 순간.</h2>
+      </div>
+      <p>향수병 하나에서 패키지와 다양한 제형까지. 공개 가능한 실제 제품 사진으로 브랜드 제품화의 가능성을 보여드립니다.</p>
+    </div>
+    <div class="cx-showcase-grid">
+      <article class="cx-showcase-card">
+        <figure>
+          <img src="/assets/portfolio/blush-original.webp" alt="BLUSH 브랜드 향수 완제품 원본 사진" width="360" height="540" loading="lazy" decoding="async">
+          <figcaption><strong>브랜드 향수</strong><span>향 선정 · 용기 · 완제품 디자인</span></figcaption>
+        </figure>
+      </article>
+      <article class="cx-showcase-card">
+        <figure>
+          <img src="/assets/portfolio/amkina-original.webp" alt="AMKINA 브랜드 향수 완제품 원본 사진" width="400" height="500" loading="lazy" decoding="async">
+          <figcaption><strong>브랜드 제품화</strong><span>제품 사양 · 충진 · 조립</span></figcaption>
+        </figure>
+      </article>
+      <article class="cx-showcase-card">
+        <figure>
+          <img src="/assets/brand-experience/holimus-packaging.webp" alt="HOLIMUS 향수와 패키지 실제 제품 사진" width="380" height="285" loading="lazy" decoding="async">
+          <figcaption><strong>패키지까지 완성</strong><span>라벨 · 단상자 · 기프트 구성</span></figcaption>
+        </figure>
+      </article>
+    </div>
+    <a class="cx-showcase-link" href="#product-formats">스프레이 외 다양한 향 제품 형태도 살펴보기 ↗</a>
+  </section>
 
 <!-- BEHIND THE SCENT: anonymized production insights, not identified customer case studies -->
 <section id="behind-the-scent" class="cx-stories mx-auto max-w-[1320px] px-5 pb-14 lg:px-8 lg:pb-20" aria-labelledby="cx-stories-title">
