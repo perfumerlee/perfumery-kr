@@ -492,6 +492,12 @@
     @media(max-width:950px){.cx-stories-head{grid-template-columns:1fr}.cx-story-grid{grid-template-columns:1fr 1fr}.cx-story:last-child{grid-column:1/-1}.cx-story-body h3{min-height:0}}
     @media(max-width:600px){.cx-story-grid{grid-template-columns:1fr}.cx-story:last-child{grid-column:auto}.cx-story-visual{aspect-ratio:1.55}.cx-story-body{padding:22px}.cx-stories-head{padding-top:33px}.cx-story-footer{align-items:flex-start;flex-direction:column}}
 </style>
+
+<style id="vx-visual-home">
+.vx-hero{background:#eeeae4;color:#201d1a}.vx-hero-wrap{max-width:1320px;margin:auto;display:grid;grid-template-columns:1fr 1fr;min-height:550px}.vx-hero-copy{padding:75px clamp(24px,5vw,78px);display:flex;flex-direction:column;justify-content:center}.vx-overline{font-size:11px;letter-spacing:.22em;font-weight:750;color:#796e62}.vx-hero h1{font-size:clamp(36px,4.3vw,67px);letter-spacing:-.06em;font-weight:850;line-height:1.17;margin:27px 0 20px}.vx-hero-copy>p:not(.vx-overline):not(.vx-hero-caption){font-size:15px;line-height:1.9;color:#62594f}.vx-hero-caption{margin-top:31px;color:#776e65;font-size:11px}.vx-hero-buttons{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}.vx-btn{display:inline-flex;align-items:center;gap:20px;padding:15px 20px;border-radius:25px;font-size:13px;font-weight:750}.vx-btn-primary{color:#fff;background:#292623}.vx-btn-outline{color:#292623;border:1px solid #706960}.vx-hero-image{position:relative;min-height:450px;overflow:hidden;margin:0;background:#c8beb2}.vx-hero-image img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.vx-hero-image figcaption{position:absolute;bottom:17px;left:20px;background:#211f1cd9;color:white;font-size:10px;letter-spacing:.12em;padding:9px 12px}.vx-capabilities{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);padding:24px 20px 32px;gap:0}.vx-capabilities div{padding:12px 22px;border-right:1px solid #ddd5cd}.vx-capabilities div:last-child{border:0}.vx-capabilities strong{display:block;font-size:16px}.vx-capabilities span{font-size:12px;color:#756f67;display:block;margin-top:7px;line-height:1.6}.vx-gallery{padding:80px 20px 85px;background:#faf9f7}.vx-wide{max-width:1260px;margin:auto}.vx-gallery .vx-overline{text-align:center}.vx-gallery h2{font-size:clamp(32px,3.4vw,48px);line-height:1.2;font-weight:850;letter-spacing:-.055em;margin:15px 0;text-align:center}.vx-gallery-lead{margin:0 auto 34px;text-align:center;color:#696258;line-height:1.8;font-size:14px;max-width:680px}.vx-gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.vx-work{background:white;overflow:hidden;border:1px solid #e7e4de;display:flex;flex-direction:column}.vx-work figure{position:relative;aspect-ratio:1.3;overflow:hidden;margin:0;background:#e5e1da}.vx-work img{display:block;width:100%;height:100%;object-fit:cover}.vx-work>div{padding:18px 20px 22px;display:flex;flex-direction:column;flex:1}.vx-work span{color:#85796c;font-weight:750;letter-spacing:.1em;font-size:10px}.vx-work h3{font-size:20px;letter-spacing:-.04em;font-weight:800;line-height:1.4;margin:12px 0 7px}.vx-work p{font-size:13px;color:#777068;line-height:1.7;margin-bottom:20px}.vx-work button{margin-top:auto;display:block;text-align:left;color:#3a342f;font-size:13px;font-weight:800;cursor:pointer;border-top:1px solid #e9e5df;padding-top:14px}.vx-work button:hover{text-decoration:underline}.vx-gallery-bottom{margin-top:23px;display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:12px;color:#777068}.vx-gallery-bottom a{font-weight:800;color:#35302b}.vx-work img{filter:none!important;backdrop-filter:none!important}.vx-hero img{filter:none!important}
+@media(max-width:900px){.vx-hero-wrap{grid-template-columns:1fr}.vx-hero-image{min-height:400px}.vx-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.vx-hero-copy{padding:48px 25px}.vx-capabilities{grid-template-columns:repeat(2,1fr)}.vx-capabilities div:nth-child(2){border-right:0}}
+@media(max-width:600px){.vx-gallery{padding:52px 14px}.vx-gallery-grid{grid-template-columns:1fr}.vx-work figure{aspect-ratio:1.45}.vx-gallery-bottom{display:block}.vx-gallery-bottom a{display:block;margin-top:12px}.vx-hero-image{min-height:330px}.vx-hero h1{font-size:35px}.vx-capabilities{padding:12px}.vx-capabilities div{padding:13px}.vx-capabilities strong{font-size:14px}}
+</style>
 </head>
 
 <body class="font-sans text-ink antialiased">
@@ -513,152 +519,47 @@
 
 <main>
 
-  <!-- HERO -->
-  <section class="mx-auto max-w-[1320px] px-5 py-10 lg:px-8 lg:py-14">
-    <div class="grid overflow-hidden bg-paper lg:grid-cols-[1.02fr_.98fr]">
-      <div class="flex flex-col justify-between p-7 lg:p-12">
-        <div>
-          <div class="text-[11px] font-semibold uppercase tracking-[.18em] text-muted">
-            Small-batch perfume manufacturing
-          </div>
-
-          <h1 class="hero-title mt-8 font-extrabold">
-            향수,<br>
-            50개부터.
-          </h1>
-
-          <p class="mt-8 max-w-xl text-[17px] leading-8 text-muted lg:text-lg">
-            향 개발부터 충진·생산, 용기·패키지까지.
-            내 브랜드에 맞는 제작 방식부터 안내합니다.
-          </p>
-        </div>
-
-        <div class="mt-12 flex flex-wrap items-center gap-3">
-          <a href="#contact" class="bg-ink px-5 py-3.5 text-sm font-semibold text-white">
-            내 향수 제작 상담하기
-          </a>
-          <a href="#production-options" class="border border-ink px-5 py-3.5 text-sm font-semibold">
-            제작 방식 선택하기
-          </a>
-        </div>
-      </div>
-
-      <div class="relative min-h-[520px] overflow-hidden bg-ink">
-        <img
-          class="absolute inset-0 h-full w-full object-cover"
-          fetchpriority="high"
-          decoding="async"
-          src="/assets/manufacturing/hero-production.webp"
-          width="961" height="961"
-          alt="제로톤 주식회사 향수 생산 아카이브, 다수의 향수병이 생산 공정에 맞춰 배열된 모습">
-
-        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/5 to-black/10"></div>
-
-        <div class="absolute left-5 top-5 border border-white/25 bg-black/35 px-3 py-2 text-[10px] font-semibold uppercase tracking-[.16em] text-white backdrop-blur-sm">
-          Actual manufacturing archive
-        </div>
-
-        <div class="absolute inset-x-0 bottom-0 p-6 text-white lg:p-8">
-          <p class="max-w-xl text-sm leading-6 text-white/75">
-            제로톤 주식회사에서 실제 제조 과정 중 촬영한 생산 아카이브입니다.
-          </p>
-          <div class="mt-5 grid grid-cols-2 border-t border-white/25 pt-5">
-            <div>
-              <div class="text-[10px] uppercase tracking-[.16em] text-white/45">Minimum</div>
-              <div class="mt-1 font-serif text-4xl">50 pcs</div>
-            </div>
-            <div>
-              <div class="text-[10px] uppercase tracking-[.16em] text-white/45">Manufacturing</div>
-              <div class="mt-1 font-serif text-4xl">Since 2014</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-<!-- BEHIND THE SCENT: anonymized production insights, not identified customer case studies -->
-<section id="behind-the-scent" class="cx-stories mx-auto max-w-[1320px] px-5 pb-14 lg:px-8 lg:pb-20" aria-labelledby="cx-stories-title">
-  <div class="cx-stories-head">
-    <div>
-      <p class="text-[11px] font-semibold uppercase tracking-[.18em] text-muted">ILLVII / BEHIND THE SCENT</p>
-      <h2 id="cx-stories-title">다른 브랜드의 향수는<br>어떤 과정을 거쳐 만들어질까요?</h2>
-    </div>
-    <div class="cx-stories-intro">
-      <p>향 선정부터 충진·조립, 패키지까지. 실제 제조 경험에서 고객이 궁금해할 만한 과정을 골라 소개합니다.</p>
-      <span>고객사의 브랜드명·처방·미공개 프로젝트 자료는 공개하지 않습니다.</span>
-    </div>
+  <!-- VISUAL FIRST HOMEPAGE / REAL PHOTOS, NO BLUR -->
+<section class="vx-hero" aria-labelledby="vx-hero-title">
+ <div class="vx-hero-wrap">
+  <div class="vx-hero-copy">
+   <p class="vx-overline">PERFUME OEM / ODM · ILLVII PERFUMERY HOUSE</p>
+   <h1 id="vx-hero-title">향 개발부터 생산,<br>패키지까지 한 번에.</h1>
+   <p>브랜드의 아이디어가 실제 제품이 되기까지.<br>향의 방향을 정하고, 용기·패키지와 제조 조건을 연결합니다.<br>소량 50개부터 가능한 제작 방식을 상담해 보세요.</p>
+   <div class="vx-hero-buttons">
+    <a class="vx-btn vx-btn-primary" href="#contact">프로젝트 상담하기 <span aria-hidden="true">↗</span></a>
+    <a class="vx-btn vx-btn-outline" href="#behind-the-scent">실제 제작 사진 보기 <span aria-hidden="true">↗</span></a>
+   </div>
+   <p class="vx-hero-caption">제조 경험 Since 2014 · 최소 제작 수량 50개부터 · ZEROTONE INC.</p>
   </div>
-  <div class="cx-story-grid">
-    <article class="cx-story">
-      <figure class="cx-story-visual">
-        <img src="/assets/manufacturing/archive-frosted-bottles.webp" loading="lazy" decoding="async" width="966" height="725" alt="제조 과정에서 정돈된 향수 용기 모습">
-        <figcaption>ACTUAL MANUFACTURING ARCHIVE</figcaption>
-      </figure>
-      <div class="cx-story-body">
-        <p class="cx-story-kicker">01 / SMALL-BATCH MANUFACTURING</p>
-        <h3>작은 향수도, 하나씩 만드는 데는 순서가 있습니다.</h3>
-        <p>용기 준비에서 충진·부품 조립, 포장까지. 소량 향수 생산을 의뢰할 때 알아두면 좋은 과정을 살펴보세요.</p>
-        <details class="cx-story-details">
-          <summary>제작 과정 엿보기 <span aria-hidden="true">+</span></summary>
-          <ol>
-            <li>용기와 원부자재 규격 확인</li>
-            <li>내용물 충진·부품 조립 조건 검토</li>
-            <li>포장 및 품질 확인 항목 협의</li>
-          </ol>
-          <p>실제 공정 사진을 바탕으로 정리한 제조 유형 안내이며, 특정 고객 프로젝트의 상세 이력은 아닙니다.</p>
-        </details>
-        <button class="cx-story-cta" type="button" data-cx-inquiry="small">비슷한 제품 제작 문의하기 <span aria-hidden="true">↗</span></button>
-      </div>
-    </article>
-    <article class="cx-story">
-      <figure class="cx-story-visual">
-        <img src="/assets/brand-experience/holimus-color-collection.webp" loading="lazy" decoding="async" width="280" height="184" alt="제로톤 자체 브랜드 HOLIMUS의 다양한 색상 향수 제품군">
-        <figcaption>OWN BRAND / PRODUCT DEVELOPMENT</figcaption>
-      </figure>
-      <div class="cx-story-body">
-        <p class="cx-story-kicker">02 / BRAND PRODUCT DEVELOPMENT</p>
-        <h3>향을 고른 다음, 어떻게 브랜드 제품이 될까요?</h3>
-        <p>브랜드 방향에 맞는 향 선정, 용기 구성, 라벨과 전용 패키지까지. 제품화 단계에서 무엇을 정해야 할까요?</p>
-        <details class="cx-story-details">
-          <summary>제품화 과정 엿보기 <span aria-hidden="true">+</span></summary>
-          <ol>
-            <li>향의 방향 및 샘플 선정</li>
-            <li>기성 용기·캡·라벨 사양 결정</li>
-            <li>단상자·조립·포장 범위 협의</li>
-          </ol>
-          <p>사진은 제로톤 자체 브랜드의 다양한 제품 구성 경험을 보여줍니다. 외부 고객의 턴키 납품 사례로 표시하지 않습니다.</p>
-        </details>
-        <button class="cx-story-cta" type="button" data-cx-inquiry="turnkey">내 브랜드도 턴키로 문의하기 <span aria-hidden="true">↗</span></button>
-      </div>
-    </article>
-    <article class="cx-story">
-      <figure class="cx-story-visual">
-        <img src="/assets/manufacturing/archive-finished-purple.webp" loading="lazy" decoding="async" width="960" height="720" alt="소량 제조를 통해 제작한 다양한 향수 완제품 사진">
-        <figcaption>ACTUAL MANUFACTURING / FINISHED PRODUCTS</figcaption>
-      </figure>
-      <div class="cx-story-body">
-        <p class="cx-story-kicker">03 / SUPPLIED-MATERIALS OEM</p>
-        <h3>향료와 용기는 준비했는데, 생산만 맡길 수 있을까요?</h3>
-        <p>고객이 준비한 원부자재가 있다면 사양 확인부터 충진·조립 가능 범위를 검토할 수 있습니다.</p>
-        <details class="cx-story-details">
-          <summary>OEM 생산 과정 엿보기 <span aria-hidden="true">+</span></summary>
-          <ol>
-            <li>사급 원부자재 및 수량 확인</li>
-            <li>충진·조립 적합성과 공정 확인</li>
-            <li>품질검사·포장·납품 조건 협의</li>
-          </ol>
-          <p>공개 가능한 공정 중심의 제조 방식 안내입니다. 개별 고객의 계약 조건이나 브랜드 정보는 포함하지 않습니다.</p>
-        </details>
-        <button class="cx-story-cta" type="button" data-cx-inquiry="production">사급 OEM 생산 문의하기 <span aria-hidden="true">↗</span></button>
-      </div>
-    </article>
+  <figure class="vx-hero-image">
+   <img src="/assets/manufacturing/archive-packaged-product.webp" alt="실제 향수와 완제품 패키지를 함께 촬영한 제조 아카이브" width="960" height="960" fetchpriority="high">
+   <figcaption>ACTUAL PRODUCT &amp; PACKAGING ARCHIVE</figcaption>
+  </figure>
+ </div>
+</section>
+<div class="vx-capabilities" aria-label="주요 향수 제조 서비스">
+ <div><strong>향 개발</strong><span>브랜드에 맞는 조향·샘플 개발</span></div>
+ <div><strong>소량 생산</strong><span>50개부터 제작 조건 검토</span></div>
+ <div><strong>패키지</strong><span>용기·라벨·단상자 구성</span></div>
+ <div><strong>완제품 제조</strong><span>충진·조립·포장 공정</span></div>
+</div>
+<!-- REAL WORKS GALLERY -->
+<section id="behind-the-scent" class="vx-gallery" aria-labelledby="vx-gallery-title">
+ <div class="vx-wide">
+  <p class="vx-overline">ILLVII / SELECTED WORKS &amp; MANUFACTURING</p>
+  <h2 id="vx-gallery-title">어떤 제품을 만들 수 있을까요?</h2>
+  <p class="vx-gallery-lead">직접 제작해 온 브랜드 제품과 제조 현장의 사진을 그대로 보여드립니다. 단, 사진마다 자체 브랜드 경험과 실제 제조 공정 기록을 구분했습니다.</p>
+  <div class="vx-gallery-grid">
+   <article class="vx-work"><figure><img src="/assets/brand-experience/holimus-packaging.webp" loading="lazy" decoding="async" alt="HOLIMUS 자체 브랜드 흑백 기하학 패키지 사진" width="380" height="285"></figure><div><span>OWN BRAND / PACKAGE</span><h3>브랜드의 콘셉트가 패키지가 되기까지</h3><p>자체 브랜드 향수의 단상자와 제품화 경험</p><button type="button" data-cx-inquiry="turnkey">패키지 포함 제작 문의 ↗</button></div></article>
+   <article class="vx-work"><figure><img src="/assets/brand-experience/holimus-color-collection.webp" loading="lazy" decoding="async" alt="HOLIMUS 자체 브랜드 다양한 색상의 향수 제품군" width="280" height="184"></figure><div><span>OWN BRAND / COLLECTION</span><h3>하나의 브랜드, 다양한 향과 컬러</h3><p>향과 제품 유형의 변주를 보여주는 자체 제품 경험</p><button type="button" data-cx-inquiry="turnkey">브랜드 제품화 문의 ↗</button></div></article>
+   <article class="vx-work"><figure><img src="/assets/manufacturing/archive-finished-purple.webp" loading="lazy" decoding="async" alt="여러 향수 완제품을 정렬한 실제 제조 기록 사진" width="960" height="720"></figure><div><span>ACTUAL PRODUCTION</span><h3>여러 제품을 같은 기준으로 제조하는 작업</h3><p>실제 작업 아카이브를 통해 살펴보는 생산 과정</p><button type="button" data-cx-inquiry="production">OEM 생산 상담 ↗</button></div></article>
+   <article class="vx-work"><figure><img src="/assets/manufacturing/02-filled-bottles.webp" loading="lazy" decoding="async" alt="제조 공정의 향수 용기와 충진 작업 사진" width="900" height="675"></figure><div><span>MANUFACTURING / FILLING</span><h3>향수 용기에 내용물이 담기는 과정</h3><p>용량과 원부자재 조건에 맞춰 검토하는 충진 공정</p><button type="button" data-cx-inquiry="production">충진·조립 상담 ↗</button></div></article>
+   <article class="vx-work"><figure><img src="/assets/brand-experience/perfume-pick.webp" loading="lazy" decoding="async" alt="PERFUME PICK 자체 브랜드 향수 제품" width="300" height="300"></figure><div><span>OWN BRAND / PRODUCT</span><h3>처음 기획한 향수가 실제 제품이 되면</h3><p>자체 브랜드 운영으로 축적한 제품 구성 경험</p><button type="button" data-cx-inquiry="small">소량 제작 상담 ↗</button></div></article>
+   <article class="vx-work"><figure><img src="/assets/manufacturing/03-pump-assembly.webp" loading="lazy" decoding="async" alt="향수 용기 분사 펌프 조립 단계 실제 사진" width="900" height="675"></figure><div><span>MANUFACTURING / ASSEMBLY</span><h3>작은 부품 하나까지 제품의 완성도를 위해</h3><p>충진 후 조립과 포장을 고려하는 생산 공정</p><button type="button" data-cx-inquiry="production">제조 공정 상담 ↗</button></div></article>
   </div>
-  <div class="cx-story-footer">
-    <p>고객의 제품은 보호하고, 제작 판단에 도움이 되는 경험만 공유합니다.</p>
-    <a href="/manufacturing/">더 많은 실제 제조 공정 보기 <span aria-hidden="true">↗</span></a>
-  </div>
+  <div class="vx-gallery-bottom"><p>이 사진들은 실제 자사 제품 또는 제조 공정 기록이며, 특정 외부 고객사의 비공개 수주 실적을 뜻하지 않습니다.</p><a href="#production-options">내 제품 제작 방식 알아보기 ↗</a></div>
+ </div>
 </section>
 
 <!-- INQUIRY PATHWAYS: helpful decisions before consultation -->
