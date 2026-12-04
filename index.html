@@ -1500,6 +1500,12 @@
       payload.append(key, value);
     }
 
+    // Preserve the user's text, adding only the selected path on submission.
+    const selectedOption = window.selectedProductionOption || '';
+    if (selectedOption) {
+      payload.set('message', messageInput.value.trim() + '\n+ ' + selectedOption);
+    }
+
     payload.append('privacyConsent', privacyConsent.checked ? 'Y' : 'N');
     payload.append('marketingConsent', marketingConsent.checked ? 'Y' : 'N');
     payload.append('submittedAtClient', formatKST());
@@ -1635,14 +1641,22 @@
 
 <script id="cx-inquiry-handler">
 (function(){
+  var productionOptions = {
+    turnkey: '턴키제작',
+    production: 'OEM생산',
+    small: '소량제작'
+  };
+  window.selectedProductionOption = '';
   document.addEventListener('DOMContentLoaded',function(){
     document.querySelectorAll('[data-cx-inquiry]').forEach(function(button){
       button.addEventListener('click',function(){
-        var contact=document.getElementById('contact');
+        var option = button.getAttribute('data-cx-inquiry');
+        window.selectedProductionOption = productionOptions[option] || '';
+        var contact = document.getElementById('contact');
         if(!contact)return;
-        // Keep the consultation message field empty until the visitor types.
+        // Keep the message field unchanged. Append the selection only on submit.
         contact.scrollIntoView({behavior:'smooth',block:'start'});
-        var first=document.getElementById('name');
+        var first = document.getElementById('name');
         if(first&&window.matchMedia('(min-width: 768px)').matches){
           first.focus({preventScroll:true});
         }
