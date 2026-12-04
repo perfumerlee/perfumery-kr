@@ -1159,14 +1159,15 @@
         </div>
 
         <div class="border-b border-white/15 py-5">
-          <label for="message" class="mb-2 block text-xs text-white/40">제품에 대해 알려주세요</label>
-          <textarea id="message" name="message" rows="4" maxlength="500"
+          <label for="message" class="mb-2 block text-xs text-white/40">제품에 대해 알려주세요 <span class="text-white/70">*</span></label>
+          <textarea id="message" name="message" rows="4" maxlength="500" required aria-describedby="messageError"
             class="w-full resize-y border-0 bg-transparent p-0 text-white placeholder:text-white/25 focus:ring-0"
             placeholder="예: 포근한 우디 계열의 30ml 향수 100개 / 12월 초 출시 희망" aria-label="제품에 대해 알려주세요"></textarea>
           <div class="mt-2 flex items-center justify-between gap-4">
-            <p class="text-xs text-white/30">선택 입력 · 최대 500자</p>
+            <p class="text-xs text-white/30">필수 입력 · 최대 500자</p>
             <p id="messageCount" class="text-xs text-white/30">0 / 500</p>
           </div>
+          <p id="messageError" class="mt-2 hidden text-xs text-red-300"></p>
         </div>
 
         <input type="hidden" id="utm_source" name="utm_source">
@@ -1545,9 +1546,20 @@
   qtyInput.addEventListener('change', () => validateSelect(qtyInput, '예상 수량을 선택해주세요.'));
   volumeInput.addEventListener('change', () => validateSelect(volumeInput, '예상 용량을 선택해주세요.'));
 
+  const validateMessage = () => {
+    clearError(messageInput);
+    if (!messageInput.value.trim()) {
+      showError(messageInput, '제작하고 싶은 제품에 대해 입력해주세요.');
+      return false;
+    }
+    return true;
+  };
+
   messageInput.addEventListener('input', () => {
     messageCount.textContent = `${messageInput.value.length} / 500`;
+    if (messageInput.getAttribute('aria-invalid') === 'true') validateMessage();
   });
+  messageInput.addEventListener('blur', validateMessage);
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -1560,6 +1572,7 @@
       validatePhone(),
       validateSelect(qtyInput, '예상 수량을 선택해주세요.'),
       validateSelect(volumeInput, '예상 용량을 선택해주세요.'),
+      validateMessage(),
       privacyValid
     ];
 
