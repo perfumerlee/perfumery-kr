@@ -1503,7 +1503,7 @@
     // Preserve the user's text, adding only the selected path on submission.
     const selectedOption = window.selectedProductionOption || '';
     if (selectedOption) {
-      payload.set('message', messageInput.value.trim() + '\n+ ' + selectedOption);
+      payload.set('message', messageInput.value.trim() + ' + ' + selectedOption);
     }
 
     payload.append('privacyConsent', privacyConsent.checked ? 'Y' : 'N');
@@ -1642,9 +1642,9 @@
 <script id="cx-inquiry-handler">
 (function(){
   var productionOptions = {
-    turnkey: '턴키제작',
-    production: 'OEM생산',
-    small: '소량제작'
+    turnkey: '턴키 제작',
+    production: 'OEM 생산',
+    small: '소량 제작'
   };
   window.selectedProductionOption = '';
   document.addEventListener('DOMContentLoaded',function(){
