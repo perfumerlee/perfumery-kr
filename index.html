@@ -499,17 +499,18 @@
     .cx-showcase-heading{display:flex;justify-content:space-between;align-items:end;gap:24px;padding:0 0 23px}
     .cx-showcase-heading h2{font-size:clamp(28px,3.5vw,46px);font-weight:850;letter-spacing:-.055em;line-height:1.2;margin:12px 0 0}
     .cx-showcase-heading p{font-size:13px;color:#6d665e;max-width:350px;line-height:1.8}
-    .cx-showcase-grid{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:12px}
-    .cx-showcase-card{position:relative;min-width:0;background:#e8e2d9;overflow:hidden}
-    .cx-showcase-card figure{margin:0;position:relative;height:390px;overflow:hidden}
-    .cx-showcase-card img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;filter:none!important;transition:transform .4s ease}
-    .cx-showcase-card:hover img{transform:scale(1.025)}
-    .cx-showcase-card figcaption{position:absolute;inset:auto 0 0;color:#fff;padding:44px 21px 21px;background:linear-gradient(transparent,rgba(0,0,0,.77))}
-    .cx-showcase-card figcaption strong{display:block;font-size:20px;letter-spacing:-.025em}
-    .cx-showcase-card figcaption span{display:block;margin-top:7px;font-size:12px;color:#f0ede8}
-    .cx-showcase-link{display:inline-block;font-size:13px;font-weight:750;color:#292721;text-decoration:underline;text-underline-offset:4px;margin-top:20px}
-    @media(max-width:850px){.cx-showcase-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cx-showcase-card:first-child{grid-column:1/-1}.cx-showcase-card figure{height:310px}.cx-showcase-card:first-child figure{height:330px}}
-    @media(max-width:600px){.cx-showcase{padding-bottom:45px}.cx-showcase-heading{display:block}.cx-showcase-heading p{margin-top:13px}.cx-showcase-grid{gap:9px}.cx-showcase-card figure{height:235px}.cx-showcase-card:first-child figure{height:300px}.cx-showcase-card figcaption{padding:35px 13px 14px}.cx-showcase-card figcaption strong{font-size:16px}.cx-showcase-card figcaption span{font-size:11px}}
+    .cx-showcase-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .cx-showcase-card{display:flex;align-items:center;gap:18px;min-width:0;padding:21px;background:#faf8f4;border:1px solid #ded8cf}
+    .cx-showcase-card figure{margin:0;flex:0 0 105px;width:105px;height:135px;display:flex;align-items:center;justify-content:center;background:#eee8df;overflow:hidden}
+    .cx-showcase-card img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;filter:none!important}
+    .cx-showcase-card .cx-showcase-copy{min-width:0}
+    .cx-showcase-card .cx-showcase-label{display:block;font-size:10px;letter-spacing:.12em;color:#776e63;font-weight:700;margin-bottom:10px}
+    .cx-showcase-card h3{font-size:19px;font-weight:800;letter-spacing:-.035em;margin:0 0 9px}
+    .cx-showcase-card p{font-size:12px;line-height:1.75;color:#70685e;margin:0}
+    .cx-showcase-note{font-size:12px;line-height:1.8;color:#746c63;margin-top:15px}
+    .cx-showcase-link{display:inline-block;font-size:13px;font-weight:750;color:#292721;text-decoration:underline;text-underline-offset:4px;margin-top:18px}
+    @media(max-width:1000px){.cx-showcase-grid{grid-template-columns:1fr 1fr}.cx-showcase-card:last-child{grid-column:1/-1}}
+    @media(max-width:640px){.cx-showcase{padding-bottom:45px}.cx-showcase-heading{display:block}.cx-showcase-heading p{margin-top:13px}.cx-showcase-grid{grid-template-columns:1fr}.cx-showcase-card:last-child{grid-column:auto}.cx-showcase-card{padding:15px;gap:16px}.cx-showcase-card figure{flex-basis:95px;width:95px;height:120px}}
   </style>
 
   <style id="fx-formats-style">
@@ -615,35 +616,30 @@
 
 
 
-  <!-- SELECTED BRAND PRODUCT SHOWCASE: explicitly excludes BAERIEL -->
+  <!-- BRAND PORTFOLIO: existing user-provided pictures; deliberately displayed small because stored copies are low-resolution. BAERIEL excluded. -->
   <section id="brand-showcase" class="cx-showcase mx-auto max-w-[1320px] px-5 lg:px-8" aria-labelledby="brand-showcase-title">
     <div class="cx-showcase-heading">
       <div>
-        <p class="text-[11px] font-semibold uppercase tracking-[.18em] text-muted">REAL PRODUCTS / REAL POSSIBILITIES</p>
-        <h2 id="brand-showcase-title">아이디어가 실제 제품이 되는 순간.</h2>
+        <p class="text-[11px] font-semibold uppercase tracking-[.18em] text-muted">BRAND &amp; PRODUCT PORTFOLIO</p>
+        <h2 id="brand-showcase-title">다양한 형태로 완성되는 향 제품.</h2>
       </div>
-      <p>향수병 하나에서 패키지와 다양한 제형까지. 공개 가능한 실제 제품 사진으로 브랜드 제품화의 가능성을 보여드립니다.</p>
+      <p>기존에 제공받은 브랜드 제품 사진을 다시 소개합니다. 브랜드별 이미지를 중복하지 않고 각기 다른 제품 형태를 보여드립니다.</p>
     </div>
     <div class="cx-showcase-grid">
       <article class="cx-showcase-card">
-        <figure>
-          <img src="/assets/capabilities/product-package.jpg" alt="향수 완제품 및 패키지 제품 사진" width="960" height="720" loading="lazy" decoding="async">
-          <figcaption><strong>브랜드 향수</strong><span>향 선정 · 용기 · 완제품 디자인</span></figcaption>
-        </figure>
+        <figure><img src="/assets/portfolio/blush-original.webp" alt="BLUSH 브랜드 향수 제품 사진" width="105" height="135" loading="lazy" decoding="async"></figure>
+        <div class="cx-showcase-copy"><span class="cx-showcase-label">01 / BRAND PERFUME</span><h3>브랜드 향수</h3><p>제품의 이미지, 용기와 향의 방향을 함께 살펴보는 브랜드 제품화 사례</p></div>
       </article>
       <article class="cx-showcase-card">
-        <figure>
-          <img src="/assets/manufacturing/product-finish-holimus.jpg" alt="향수 제품화 및 패키지 생산 아카이브" width="960" height="720" loading="lazy" decoding="async">
-          <figcaption><strong>브랜드 제품화</strong><span>제품 사양 · 충진 · 조립</span></figcaption>
-        </figure>
+        <figure><img src="/assets/portfolio/amkina-original.webp" alt="AMKINA 브랜드 향수 제품 사진" width="105" height="135" loading="lazy" decoding="async"></figure>
+        <div class="cx-showcase-copy"><span class="cx-showcase-label">02 / PRODUCT DESIGN</span><h3>패키지와 제품 디자인</h3><p>브랜드의 개성을 향수병과 제품 디자인에 담아내는 제품화 방향</p></div>
       </article>
       <article class="cx-showcase-card">
-        <figure>
-          <img src="/assets/capabilities/boxes.jpg" alt="향수 단상자와 포장 준비 사진" width="960" height="720" loading="lazy" decoding="async">
-          <figcaption><strong>패키지 디자인</strong><span>단상자 · 제품 구성 · 포장</span></figcaption>
-        </figure>
+        <figure><img src="/assets/portfolio/solid-compact-original.webp" alt="브랜드 고체형 컴팩트 제품 사진" width="105" height="135" loading="lazy" decoding="async"></figure>
+        <div class="cx-showcase-copy"><span class="cx-showcase-label">03 / DIFFERENT FORMATS</span><h3>다양한 제품 형태</h3><p>스프레이 외 고체형 등 제품 형태에 따른 제조 가능 조건은 별도 협의</p></div>
       </article>
     </div>
+    <p class="cx-showcase-note">브랜드 사진은 현재 보관된 저용량 사본을 과도하게 확대하지 않고 표시합니다. 제품별 제조 범위와 수행 내용은 프로젝트별로 다를 수 있습니다.</p>
     <a class="cx-showcase-link" href="#product-formats">스프레이 외 다양한 향 제품 형태도 살펴보기 ↗</a>
   </section>
 
