@@ -1292,15 +1292,6 @@
 </div>
 
 
-<div id="mobileInquiryCta"
-  class="fixed bottom-3 left-3 right-3 z-50 transition-all duration-300 md:hidden"
-  aria-hidden="false">
-  <a href="#contact"
-    id="mobileInquiryCtaLink"
-    class="flex min-h-14 items-center justify-center bg-white px-5 py-4 text-sm font-bold text-ink shadow-2xl">
-    제작 상담하기
-  </a>
-</div>
 
 <script>
 (() => {
@@ -1559,46 +1550,7 @@
 })();
 </script>
 
-<script>
-(() => {
-  const cta = document.getElementById('mobileInquiryCta');
-  const ctaLink = document.getElementById('mobileInquiryCtaLink');
-  const contact = document.getElementById('contact');
 
-  if (!cta || !contact) return;
-
-  const hideCta = () => {
-    cta.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
-    cta.setAttribute('aria-hidden', 'true');
-  };
-
-  const showCta = () => {
-    cta.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
-    cta.setAttribute('aria-hidden', 'false');
-  };
-
-  if (ctaLink) {
-    ctaLink.addEventListener('click', () => {
-      hideCta();
-    });
-  }
-
-  const observer = new IntersectionObserver(
-    ([entry]) => {
-      if (entry.isIntersecting) {
-        hideCta();
-      } else {
-        showCta();
-      }
-    },
-    {
-      threshold: 0.08
-    }
-  );
-
-  observer.observe(contact);
-})();
-</script>
 
 
 <script>
