@@ -552,6 +552,7 @@
           <a href="#production-options" class="border border-ink px-5 py-3.5 text-sm font-semibold">
             제작 방식 선택하기
           </a>
+          <a href="/fragrance-development/" class="w-full text-sm font-semibold underline underline-offset-4">향 개발만 필요하신가요? 향 개발 서비스 보기 ↗</a>
         </div>
       </div>
 
@@ -638,6 +639,16 @@
 </section>
 
 <!-- INQUIRY PATHWAYS: helpful decisions before consultation -->
+<section id="custom-fragrance" class="mx-auto max-w-[1320px] px-5 pb-14 lg:px-8 lg:pb-20">
+<div class="border border-line bg-[#e9e4da] p-6 lg:p-10">
+<p class="text-[11px] font-semibold uppercase tracking-[.18em] text-muted">CUSTOM FRAGRANCE DEVELOPMENT</p>
+<h2 class="mt-3 text-[clamp(1.8rem,3.5vw,3.2rem)] font-extrabold leading-tight tracking-[-.04em]">만들고 싶은 향,<br>실제로 구현할 수 있을까요?</h2>
+<p class="mt-4 max-w-3xl text-sm leading-7 text-muted">향 브리프를 분석하고 보유 향료 팔레트에서 적합한 원료를 검토합니다. 본격적인 조향 전에 개별 원료를 경험하거나 바로 맞춤 향 개발을 의뢰할 수 있습니다.</p>
+<div class="mt-7 grid gap-3 md:grid-cols-3">
+<article class="border border-line bg-paper p-5"><p class="text-xs text-muted">01 / BRIEF ANALYSIS</p><h3 class="mt-3 text-lg font-bold">향 브리프 분석</h3><p class="mt-3 text-xl font-extrabold">50,000원</p><p class="mt-3 text-sm leading-6 text-muted">구현 가능성 검토 · 후보 원료 및 개발 방향 제안</p></article><article class="border border-line bg-paper p-5"><p class="text-xs text-muted">02 / MATERIAL SAMPLING</p><h3 class="mt-3 text-lg font-bold">원료 시향 샘플</h3><p class="mt-3 text-xl font-extrabold">종당 10,000~20,000원</p><p class="mt-3 text-sm leading-6 text-muted">추천 원료의 개별 시향 샘플 제공</p></article><article class="border border-line bg-paper p-5"><p class="text-xs text-muted">03 / DEVELOPMENT</p><h3 class="mt-3 text-lg font-bold">커스텀 향 개발</h3><p class="mt-3 text-xl font-extrabold">1종 200,000원부터</p><p class="mt-3 text-sm leading-6 text-muted">맞춤 조향 샘플 1회 · 수정 1회</p></article>
+</div><p class="mt-4 text-xs leading-6 text-muted">부가세·배송비 별도. 원료 시향은 분석 후 선택할 수 있으며, 분석 없이 바로 맞춤 향 개발도 가능합니다. 향 브리프에 따라 추가 견적이 발생할 수 있습니다.</p>
+<a href="/fragrance-development/" class="mt-5 inline-flex bg-ink px-5 py-3.5 text-sm font-semibold text-white">향 개발 서비스 자세히 보기 ↗</a>
+</div></section>
 <section id="production-options" class="mx-auto max-w-[1320px] px-5 pb-12 lg:px-8 lg:pb-16" aria-labelledby="production-options-title">
   <div class="flex flex-col gap-4 border-b border-line pb-8 md:flex-row md:items-end md:justify-between">
     <div>
@@ -1008,6 +1019,7 @@
       </div>
 
       <form id="leadForm" class="border-t border-white/20" novalidate>
+<div class="border-b border-white/15 py-5"><label for="inquiryType" class="mb-2 block text-xs text-white/60">의뢰 목적 *</label><select id="inquiryType" class="w-full border-0 bg-transparent p-0 text-white"><option class="text-ink" value="manufacturing">향수 제작 및 생산</option><option class="text-ink" value="brief">향 브리프 분석</option><option class="text-ink" value="materials">원료 시향 샘플</option><option class="text-ink" value="development">커스텀 향 개발</option></select></div>
         <div class="border-b border-white/15 py-5">
           <label for="name" class="mb-2 block text-xs text-white/40">이름 / 브랜드명 <span class="text-white/70">*</span></label>
           <input id="name" name="name" type="text" required minlength="2" maxlength="40" autocomplete="name"
@@ -1024,7 +1036,7 @@
           <p id="phoneError" class="mt-2 hidden text-xs text-red-300"></p>
         </div>
 
-        <div class="grid sm:grid-cols-2">
+        <div id="productionFields" class="grid sm:grid-cols-2">
           <div class="border-b border-white/15 py-5 sm:border-r sm:pr-5">
             <label for="qty" class="mb-2 block text-xs text-white/40">예상 수량 <span class="text-white/70">*</span></label>
             <select id="qty" name="qty" required class="w-full border-0 bg-transparent p-0 text-white focus:ring-0" aria-describedby="qtyError">
@@ -1053,7 +1065,7 @@
         </div>
 
         <div class="border-b border-white/15 py-5">
-          <label for="message" class="mb-2 block text-xs text-white/40">제품에 대해 알려주세요 <span class="text-white/70">*</span></label>
+          <label id="messageLabel" for="message" class="mb-2 block text-xs text-white/40">제품에 대해 알려주세요 <span class="text-white/70">*</span></label>
           <textarea id="message" name="message" rows="4" maxlength="500" required aria-describedby="messageError"
             class="w-full resize-y border-0 bg-transparent p-0 text-white placeholder:text-white/25 focus:ring-0"
             placeholder="예: 판매용 브랜드 향수 / 30ml 100개 / 우디 계열 / 2월 출시 희망 / 용기·패키지 제작 필요" aria-label="제품에 대해 알려주세요"></textarea>
@@ -1089,8 +1101,8 @@
               수집·이용 내용 보기
             </button>
             <div id="privacyDetail" class="mt-3 hidden border-t border-white/10 pt-3 text-xs leading-6 text-white/45">
-              <p><strong class="font-semibold text-white/65">수집 목적</strong> · OEM/ODM 제작 상담, 견적 안내, 문의 회신 및 상담 진행</p>
-              <p><strong class="font-semibold text-white/65">수집 항목</strong> · 이름/브랜드명, 연락처, 예상 수량, 예상 용량, 문의 내용</p>
+              <p><strong class="font-semibold text-white/65">수집 목적</strong> · 향 개발 및 OEM/ODM 제작 상담, 견적 안내, 문의 회신 및 상담 진행</p>
+              <p><strong class="font-semibold text-white/65">수집 항목</strong> · 이름/브랜드명, 연락처, 의뢰 목적, 문의 내용, 제조 의뢰 시 예상 수량·용량</p>
               <p><strong class="font-semibold text-white/65">보유 기간</strong> · 상담 종료 후 3개월까지 보관 후 파기합니다. 단, 계약이 체결된 경우 관련 법령 및 계약 이행에 필요한 기간 동안 별도 보관될 수 있습니다.</p>
               <p class="mt-1">동의를 거부할 수 있으나, 필수 정보 수집에 동의하지 않을 경우 온라인 제작 상담 접수가 어렵습니다.</p>
             </div>
@@ -1210,11 +1222,11 @@
         <div class="mt-2 border-y border-line">
           <div class="grid gap-1 border-b border-line py-3 sm:grid-cols-[150px_1fr]">
             <strong>필수 항목</strong>
-            <span class="text-muted">이름 또는 브랜드명, 연락처, 예상 수량, 예상 용량</span>
+            <span class="text-muted">이름 또는 브랜드명, 연락처, 의뢰 목적, 문의 내용, 제조 의뢰 시 예상 수량·용량</span>
           </div>
           <div class="grid gap-1 border-b border-line py-3 sm:grid-cols-[150px_1fr]">
             <strong>선택 항목</strong>
-            <span class="text-muted">제품 문의 내용, 광고성 정보 수신 동의 여부</span>
+            <span class="text-muted">광고성 정보 수신 동의 여부</span>
           </div>
           <div class="grid gap-1 py-3 sm:grid-cols-[150px_1fr]">
             <strong>자동 수집 가능 정보</strong>
@@ -1431,6 +1443,23 @@
   qtyInput.addEventListener('change', () => validateSelect(qtyInput, '예상 수량을 선택해주세요.'));
   volumeInput.addEventListener('change', () => validateSelect(volumeInput, '예상 용량을 선택해주세요.'));
 
+  const inquiryType = document.getElementById('inquiryType');
+  const types = {brief:'향 브리프 분석',materials:'원료 시향 샘플',development:'커스텀 향 개발'};
+  const originalPlaceholder = messageInput.placeholder;
+  function syncInquiryType(){
+    const manufacturing = inquiryType.value === 'manufacturing';
+    document.getElementById('productionFields').classList.toggle('hidden', !manufacturing);
+    [qtyInput,volumeInput].forEach(el=>{el.disabled=!manufacturing;el.required=manufacturing;clearError(el);});
+    const label = manufacturing ? '제품에 대해 알려주세요' : '희망 향의 방향과 적용 목적을 알려주세요';
+    document.getElementById('messageLabel').textContent=label+' *';
+    messageInput.setAttribute('aria-label',label);
+    messageInput.placeholder=manufacturing?originalPlaceholder:'희망 향의 개수, 향의 방향, 참고 향, 피하고 싶은 향, 적용 목적을 알려주세요.';
+    submitBtn.textContent=manufacturing?'제작 상담 보내기':'향 개발 상담 보내기';
+    if(!manufacturing) window.selectedProductionOption='';
+  }
+  inquiryType.addEventListener('change',()=>{window.selectedProductionOption='';syncInquiryType();});
+  if(types[params.get('service')]) inquiryType.value=params.get('service');
+  syncInquiryType();
   const validateMessage = () => {
     clearError(messageInput);
     if (!messageInput.value.trim()) {
@@ -1455,8 +1484,8 @@
     const checks = [
       validateName(),
       validatePhone(),
-      validateSelect(qtyInput, '예상 수량을 선택해주세요.'),
-      validateSelect(volumeInput, '예상 용량을 선택해주세요.'),
+      (qtyInput.disabled || validateSelect(qtyInput, '예상 수량을 선택해주세요.')),
+      (volumeInput.disabled || validateSelect(volumeInput, '예상 용량을 선택해주세요.')),
       validateMessage(),
       privacyValid
     ];
@@ -1494,7 +1523,8 @@
     }
 
     // Preserve the user's text, adding only the selected path on submission.
-    const selectedOption = window.selectedProductionOption || '';
+    const selectedOption = types[inquiryType.value] || window.selectedProductionOption || '';
+    if(qtyInput.disabled){payload.set('qty','');payload.set('volume','');}
     if (selectedOption) {
       payload.set('message', messageInput.value.trim() + ' + ' + selectedOption);
     }
@@ -1605,6 +1635,8 @@
     document.querySelectorAll('[data-cx-inquiry]').forEach(function(button){
       button.addEventListener('click',function(){
         var option = button.getAttribute('data-cx-inquiry');
+        var type = document.getElementById('inquiryType');
+        if(type){type.value='manufacturing';type.dispatchEvent(new Event('change'));}
         window.selectedProductionOption = productionOptions[option] || '';
         var contact = document.getElementById('contact');
         if(!contact)return;
