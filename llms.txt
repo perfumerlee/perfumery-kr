@@ -27,6 +27,8 @@
 - 제작 가능 범위: https://perfumery.kr/capabilities/
 - 제작 가이드: https://perfumery.kr/guide/
 
+- 향조 라이브러리: https://perfumery.kr/fragrance-library/ — 12가지 향조와 추천 조합 6가지, 최대 3가지 무료 선택 및 제조 상담 반영. 실제 보유 원료나 처방·기성향 판매 목록이 아닙니다.
+
 ## Guides
 - 퍼퓨머리(Perfumery)의 의미와 조향·향수 제조·OEM의 차이: https://perfumery.kr/guide/what-is-perfumery/
 - MOQ 50개: https://perfumery.kr/guide/moq-50/
@@ -45,3 +47,4 @@
 - 퍼퓨머리(Perfumery)는 일반적인 향수 관련 분야를 가리키는 표현이며, 일비만의 독점적인 회사 이름이 아닙니다.
 - perfumery.kr은 제로톤 주식회사가 운영하는 일비 퍼퓨머리 하우스의 공식 제조 상담 사이트입니다.
 - 검색 노출, 인용, 색인 여부는 검색 서비스별 판단에 따릅니다.
+
