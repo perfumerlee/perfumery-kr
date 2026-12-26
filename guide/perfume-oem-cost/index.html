@@ -62,6 +62,9 @@
       ],
       "mainEntity": {
         "@id": "https://perfumery.kr/guide/perfume-oem-cost/#article"
+      },
+      "breadcrumb": {
+        "@id": "https://perfumery.kr/guide/perfume-oem-cost/#breadcrumb"
       }
     },
     {
@@ -85,7 +88,8 @@
           "name": "향수 OEM 비용은 어떻게 정해질까?",
           "item": "https://perfumery.kr/guide/perfume-oem-cost/"
         }
-      ]
+      ],
+      "@id": "https://perfumery.kr/guide/perfume-oem-cost/#breadcrumb"
     },
     {
       "@type": "FAQPage",
@@ -95,7 +99,7 @@
           "name": "향수 OEM 가격을 바로 알 수 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "30ml 200개 등 수량과 용량, 향 개발 여부, 용기와 패키지 사양, 생산 공정을 확인하면 견적을 산정할 수 있습니다. 표의 금액은 조건부 계산 예시로 최종 견적이 아닙니다."
+            "text": "30ml 200개처럼 수량과 용량, 향 개발 여부, 용기와 패키지 사양, 생산 공정을 확인하면 견적을 산정할 수 있습니다. 위의 금액은 조건부 계산 예시로 최종 견적이 아닙니다."
           }
         },
         {
@@ -103,7 +107,7 @@
           "name": "200개 제작이면 완제품을 개당 2,000원에 받을 수 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "아닙니다. 개당 2,000원은 200개 생산 조건의 생산공임 예시이며 향 개발·디자인·원부자재·필요한 품질검사와 부가세는 별도입니다."
+            "text": "아닙니다. 2,000원은 생산공임 예시이며 향 개발·디자인·원부자재·필요한 품질검사와 부가세는 별도입니다."
           }
         },
         {
@@ -111,7 +115,7 @@
           "name": "향수 200개 제작 예시의 850,000원이 총액인가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "아닙니다. 향 개발비 200,000원, 생산공임 400,000원, 외부 화장품 품질검사비 예시 250,000원의 소계입니다. 디자인비, 향료·용기·패키지 등 원부자재와 부가세는 별도입니다."
+            "text": "아닙니다. 개발비 200,000원, 생산공임 400,000원, 외부 화장품 품질검사비 예시 250,000원의 소계입니다. 디자인비, 향료·용기·패키지 등 원부자재와 부가세는 별도입니다."
           }
         },
         {
@@ -119,7 +123,7 @@
           "name": "향 개발비는 생산비에 포함되나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "향 개발비와 생산비는 별도입니다. 기본 1종 200,000원(부가세 별도)에 샘플 1회와 수정 1회가 포함되며 향 브리프에 따라 추가 견적이 발생할 수 있습니다."
+            "text": "향 개발비와 생산비는 별도입니다. 기본 1종 200,000원(부가세 별도)에 샘플 1회와 수정 1회가 포함되고 향 브리프에 따라 추가 견적이 발생할 수 있습니다."
           }
         },
         {
@@ -127,7 +131,7 @@
           "name": "재료비도 생산 공임에 포함되나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "아닙니다. 향료·에탄올과 용기·캡·라벨 인쇄·단상자 제작비는 생산공임과 구분하며 디자인비도 별도입니다."
+            "text": "아닙니다. 향료·에탄올 및 용기·펌프·캡·라벨 인쇄·단상자 제작비가 별도이며 디자인 작업비도 구분합니다."
           }
         },
         {
@@ -135,7 +139,7 @@
           "name": "50개 또는 100개도 같은 생산공임이 적용되나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "아닙니다. 200개 생산공임 예시를 50개·100개에 그대로 적용할 수 없습니다. 수량과 용기·마감 조건을 검토하여 별도 안내합니다."
+            "text": "아닙니다. 200개 공임 예시를 다른 수량에 그대로 적용할 수 없습니다. 수량과 용기·마감 조건을 확인한 후 별도 안내합니다."
           }
         },
         {
@@ -143,7 +147,7 @@
           "name": "예산이 정해져 있지 않아도 문의할 수 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "가능합니다. 제품 목적, 예상 수량, 희망 용량, 향 개발 여부, 출시 일정 등 다섯 가지 정보만 있어도 우선 제작 범위를 정리할 수 있습니다."
+            "text": "가능합니다. 제품 목적, 수량, 용량, 향 개발 여부, 희망 일정부터 알려주시면 제작 범위를 정리할 수 있습니다."
           }
         }
       ]
@@ -227,7 +231,12 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:13px}
 .gd-start{margin:28px 0;padding:clamp(22px,4vw,38px);background:#203b30;color:#faf8f4;border:0}.gd-start h2{font-size:clamp(24px,4vw,36px);margin:10px 0 12px;letter-spacing:-.04em}.gd-start p{line-height:1.75}.gd-kicker{font-size:11px;letter-spacing:.16em;font-weight:700;opacity:.75}.gd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#b5b9aa;margin:24px 0 16px}.gd-card{display:flex;flex-direction:column;align-items:flex-start;gap:9px;background:#faf8f4;color:#203b30;padding:22px;text-decoration:none;min-width:0}.gd-card:hover{background:#fff}.gd-card:focus-visible,.gd-link:focus-visible{outline:3px solid #bda76c;outline-offset:3px}.gd-card svg{width:32px;height:32px}.gd-card strong{font-size:19px}.gd-card span{font-size:14px;line-height:1.6}.gd-card b{font-size:15px;margin-top:auto}.gd-link{display:inline-block;color:inherit;font-weight:bold;text-underline-offset:4px;margin:8px 16px 8px 0}.gd-note{font-size:12px;opacity:.85}.gd-start a{color:inherit}.gd-start .gd-card{color:#203b30}@media(max-width:640px){.gd-grid{grid-template-columns:1fr}.gd-card{padding:18px}.gd-start{margin:20px 0}}
 </style><style>
 .gd-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0 12px}.gd-compare article{background:#faf8f4;color:#203b30;padding:20px;display:flex;flex-direction:column;align-items:flex-start;min-width:0;overflow-wrap:anywhere}.gd-compare .gd-recommended{background:#e4e9df;border:2px solid #c3cfbc}.gd-compare small{font-size:10px;letter-spacing:.08em;font-weight:bold}.gd-compare h3{font-size:20px;margin:9px 0;line-height:1.4}.gd-compare b{font-size:19px;line-height:1.4}.gd-compare p{font-size:13px;line-height:1.7;margin:12px 0 18px}.gd-compare a{display:inline-block;background:#203b30;color:#faf8f4;padding:11px 14px;text-decoration:none;font-size:13px;font-weight:bold;margin-top:auto}.gd-compare a:hover{background:#365749}.gd-services-title{font-size:18px;margin:24px 0 0}@media(max-width:640px){.gd-compare{grid-template-columns:1fr}}
-</style></head>
+</style><meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="향수 OEM 비용과 견적 기준 | 일비 퍼퓨머리 하우스">
+<meta name="twitter:description" content="향수 OEM 비용은 향 개발비(1종 20만원), 라벨·단상자 디자인, 생산공임, 원료·부자재와 화장품 품질검사비로 구분합니다. 향 브리프에 따라 추가 견적이 발생할 수 있습니다.">
+<meta name="twitter:image" content="https://perfumery.kr/assets/og-perfumery-oem.jpg">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=20261227">
+</head>
 <body>
 <header class="top"><div class="wrap"><a class="brand" href="/">ILLVII PERFUMERY HOUSE</a></div></header>
 <main class="wrap">
