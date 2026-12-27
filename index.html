@@ -565,13 +565,14 @@
 @media(max-width:639px){
   :root{scroll-padding-top:calc(77px + env(safe-area-inset-top,0px))}
   header.illvii-site-header{position:sticky;top:0;box-sizing:border-box;background:#f3f0e9;-webkit-backdrop-filter:none;backdrop-filter:none;padding-top:env(safe-area-inset-top,0px)}
-  .illvii-site-header>div{box-sizing:border-box;min-height:68px;padding-block:14px;align-items:center;transform:translateY(var(--brand-offset,0px))}
+  .illvii-site-header>div{box-sizing:border-box;min-height:68px;padding-block:14px;align-items:center}
   .illvii-site-header .illvii-header-brand{max-width:100%}
   main>section:first-child>.grid,.cx-showcase-grid,.fd-panel,#contact>.grid{grid-template-columns:minmax(0,1fr)}
   .fd-panel>*,.cx-showcase-grid>*,#contact>.grid>*,#leadForm .grid>*{min-width:0}
   .fd-list a{overflow-wrap:anywhere}
   #contact h2 span{white-space:normal;word-break:keep-all}
   #contact h2{font-size:min(2.15rem,8.7vw)}
+  main>section:first-child{padding-top:20px}
   main>section:first-child .hero-title{font-size:min(3.6rem,14.5vw)}
   main>section:first-child p{word-break:keep-all;overflow-wrap:anywhere}
   @media(max-width:359px){.illvii-site-header .illvii-header-sub{font-size:10.5px;letter-spacing:.015em}}
@@ -621,31 +622,6 @@
     </div>
   </div>
 </header>
-<script id="mobile-header-alignment">
-(() => {
-  const header = document.querySelector('.illvii-site-header');
-  const mobile = matchMedia('(max-width:639px)');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  let frame = 0, previous = -1;
-  function alignHeader() {
-    frame = 0;
-    const ratio = Math.max(0, Math.min(1, window.scrollY / 96));
-    const offset = mobile.matches ? (reduce.matches ? 0 : Math.round(2 * ratio * ratio * (3 - 2 * ratio))) : 0;
-    if (previous !== offset) {
-      header.style.setProperty('--brand-offset', offset + 'px');
-      previous = offset;
-    }
-  }
-  function schedule() {
-    if (!frame) frame = requestAnimationFrame(alignHeader);
-  }
-  window.addEventListener('scroll', schedule, {passive:true});
-  window.addEventListener('pageshow', schedule);
-  window.addEventListener('resize', schedule, {passive:true});
-  reduce.addEventListener?.('change', schedule);
-  alignHeader();
-})();
-</script>
 
 <main>
 
