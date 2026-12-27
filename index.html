@@ -561,10 +561,14 @@
 .illvii-header-brand{display:inline-flex;align-items:baseline;gap:.3em;min-width:0;flex-shrink:0;font-size:clamp(17px,1.6vw,22px);font-weight:800;letter-spacing:.055em;line-height:1.14;text-decoration:none;white-space:nowrap}
 @media(max-width:479px){.illvii-header-brand{flex-direction:column;align-items:flex-start;gap:3px;letter-spacing:.065em;font-size:clamp(16px,4.5vw,20px);line-height:1.05}.illvii-header-brand .illvii-header-sub{font-size:clamp(11.5px,3.05vw,14px);letter-spacing:.035em;line-height:1.15}}
 @media(max-width:479px){.illvii-site-header a.inline-flex{width:clamp(70px,21.5vw,86px)}}
-/* Keep the mobile sticky header stable when browser chrome collapses. */
+/* A fixed mobile header is independent of the document's sticky scroll position. */
+.illvii-header-spacer{display:none}
 @media(max-width:639px){
-  .illvii-site-header{top:0;background:#f3f0e9;-webkit-backdrop-filter:none;backdrop-filter:none;padding-top:env(safe-area-inset-top,0px)}
-  .illvii-site-header>div{box-sizing:border-box;min-height:68px;padding-block:14px;align-items:center}
+  :root{--illvii-mobile-header-height:calc(69px + env(safe-area-inset-top,0px));scroll-padding-top:calc(var(--illvii-mobile-header-height) + 8px)}
+  .illvii-site-header{position:fixed;inset:0 0 auto 0;box-sizing:border-box;height:var(--illvii-mobile-header-height);background:#f3f0e9;-webkit-backdrop-filter:none;backdrop-filter:none;padding-top:env(safe-area-inset-top,0px)}
+  .illvii-site-header>div{box-sizing:border-box;height:68px;padding-block:14px;align-items:center}
+  .illvii-header-spacer{display:block;height:var(--illvii-mobile-header-height);flex:none}
+  #custom-fragrance,#fragrance-library{scroll-margin-top:0}
 }
 @media(max-width:359px){.illvii-site-header>div{padding-inline:16px}}
 </style>
@@ -604,6 +608,7 @@
     </div>
   </div>
 </header>
+<div class="illvii-header-spacer" aria-hidden="true"></div>
 
 <main>
 
