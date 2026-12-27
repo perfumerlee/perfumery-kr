@@ -586,6 +586,35 @@
 }
 @media(max-width:359px){.illvii-site-header>div{padding-inline:16px}}
 </style>
+<style id="kr-footer-layout">
+.kr-foot{color:rgba(255,255,255,.75);font-size:13px;line-height:1.6;padding-inline:20px;word-break:keep-all;overflow-wrap:anywhere}
+.kr-foot-inner{max-width:1256px;margin:auto;border-top:1px solid #ffffff1a;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px 40px;padding:44px 0 28px}
+.kr-foot strong{display:block;font-size:15px;color:white;margin-bottom:18px}
+.kr-foot dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 22px;margin:0}
+.kr-foot dd{margin:0}
+.kr-foot dt,.kr-foot nav span,.kr-foot-end{color:rgba(255,255,255,.6)}
+.kr-foot nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px;text-align:right}
+.kr-foot nav>div{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.kr-foot nav button{justify-self:end;text-align:inherit}
+.kr-foot nav span{align-self:center}
+.kr-foot dd a,.kr-foot-end a{color:white}
+.kr-foot :is(a,button):is(:hover,:focus-visible){color:white;text-decoration:underline;text-underline-offset:4px}
+.kr-foot-end{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid #ffffff1a;padding-top:18px;font-size:12px}
+.kr-foot-end a{white-space:nowrap;padding:8px 0}
+@media(min-width:1024px){.kr-foot{padding-inline:32px}}
+@media(max-width:799px){
+.kr-foot-inner{grid-template-columns:minmax(0,1fr);gap:24px;padding:32px 0 calc(28px + env(safe-area-inset-bottom,0px))}
+.kr-foot strong{font-size:14px}
+.kr-foot dl{gap:8px 12px}
+.kr-foot nav{border-top:1px solid #ffffff1a;padding-top:14px;text-align:left;gap:4px 12px}
+.kr-foot nav>div{display:grid;grid-template-rows:repeat(6,1fr);align-items:center;gap:0}
+.kr-foot nav a,.kr-foot nav button{display:block;padding:10px 0}
+.kr-foot nav button{justify-self:start}
+.kr-foot nav span{font-size:12px}
+.kr-foot-end span{max-width:210px}
+}
+@media(max-width:359px){.kr-foot{font-size:12px;padding-inline:16px}.kr-foot dl{gap:7px 8px}}
+</style>
 </head>
 
 <body class="font-sans text-ink antialiased">
@@ -1268,39 +1297,35 @@
   </section>
 </main>
 
-<footer class="bg-ink px-5 pb-24 pt-8 text-xs text-white/35 lg:px-8 lg:pb-10">
-  <div class="mx-auto max-w-[1320px] border-t border-white/10 pt-6">
-    <div class="grid gap-6 md:grid-cols-[1.2fr_.8fr]">
-      <div>
-        <div class="font-semibold text-white/60">ZEROTONE INC. · ILLVII Perfumery House</div>
-        <address class="mt-2 space-y-1 leading-5 not-italic">
-          <p>상호 · 제로톤 주식회사</p>
-          <p>대표자 · 이태하, 성경화</p>
-          <p>사업자등록번호 · 677-86-01647</p>
-          <p>주소 · 서울특별시 도봉구 방학로 171-5</p>
-          <p class="pt-1">제작 상담 · <a href="mailto:business@perfumery.kr" class="text-white/55 hover:text-white">business@perfumery.kr</a></p>
-        </address>
-      </div>
-      <div class="flex flex-col gap-2 md:items-end">
-        <a href="https://perfumery.kr/" class="hover:text-white/60">회사 홈페이지</a>
-        <a href="/fragrance-library/" data-fl-edit class="text-white/75 hover:text-white">향조 라이브러리 ↗</a>
-        <a href="/guide/" class="text-white/75 hover:text-white">제작 가이드 전체 보기 ↗</a>
-        <a href="/fragrance-development/" class="hover:text-white/60">맞춤 향 개발 서비스</a>
-        <a href="/guide/fragrance-development/" class="hover:text-white/60">향 개발 가이드</a>
-        <a href="/manufacturing/" class="hover:text-white/60">실제 향수 제조 공정</a>
-        <a href="/capabilities/" class="hover:text-white/60">제작 가능 범위</a>
-        <a href="/projects/" class="hover:text-white/60">프로젝트 아카이브</a>
-        <a href="/guide/perfume-oem-cost/" class="hover:text-white/60">OEM 비용 안내</a>
-        <a href="/guide/perfume-oem-process/" class="hover:text-white/60">OEM 제작 절차</a>
-        <a href="https://blog.naver.com/zerotone_inc" target="_blank" rel="noopener" class="hover:text-white/60">공식 네이버 블로그</a>
-        <a href="https://www.threads.com/@perfumer.lee" target="_blank" rel="noopener" class="hover:text-white/60">조향사 Threads</a>
-        <button type="button" id="openPrivacyPolicy" class="text-left hover:text-white/60 md:text-right">개인정보처리방침</button>
-        <span>Perfumer YDO · Seoul, Korea</span>
-      </div>
+<footer class="kr-foot bg-ink">
+  <div class="kr-foot-inner">
+    <div>
+      <strong>ZEROTONE INC. · ILLVII Perfumery House</strong>
+      <dl>
+        <dt>상호</dt><dd>제로톤 주식회사</dd>
+        <dt>대표자</dt><dd>이태하, 성경화</dd>
+        <dt>사업자등록번호</dt><dd>677-86-01647</dd>
+        <dt>주소</dt><dd>서울특별시 도봉구 방학로 171-5</dd>
+        <dt>제작 상담</dt><dd><a href="mailto:business@perfumery.kr">business@perfumery.kr</a></dd>
+      </dl>
     </div>
-    <div class="mt-6 border-t border-white/10 pt-5">
-      © ILLVII Perfumery House. All rights reserved.
-    </div>
+    <nav aria-label="하단 메뉴">
+      <div><a href="/fragrance-library/" data-fl-edit>향조 라이브러리 ↗</a>
+        <a href="/guide/">제작 가이드 전체 보기 ↗</a>
+        <a href="/fragrance-development/">맞춤 향 개발 서비스</a>
+        <a href="/guide/fragrance-development/">향 개발 가이드</a>
+        <a href="/guide/perfume-oem-cost/">OEM 비용 안내</a>
+        <a href="/guide/perfume-oem-process/">OEM 제작 절차</a></div>
+      <div><a href="https://perfumery.kr/">회사 홈페이지</a>
+        <a href="/manufacturing/">실제 향수 제조 공정</a>
+        <a href="/capabilities/">제작 가능 범위</a>
+        <a href="/projects/">프로젝트 아카이브</a>
+        <a href="https://blog.naver.com/zerotone_inc" target="_blank" rel="noopener">공식 네이버 블로그</a>
+        <a href="https://www.threads.com/@perfumer.lee" target="_blank" rel="noopener">조향사 Threads</a></div>
+      <button type="button" id="openPrivacyPolicy">개인정보처리방침</button>
+      <span>Perfumer YDO · Seoul, Korea</span>
+    </nav>
+    <div class="kr-foot-end"><span>© ILLVII Perfumery House. All rights reserved.</span><a href="#">맨 위로 ↑</a></div>
   </div>
 </footer>
 
