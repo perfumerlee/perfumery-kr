@@ -1,66 +1,266 @@
 <!doctype html>
-<html lang="ko"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f2efe9">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=20261227">
 <title>향 시안 피드백 | ILLVII Perfumery House</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f2efe9;color:#191917;font:16px/1.65 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
-header{border-bottom:1px solid #d6d2cb;padding:18px 5%;font:bold 19px/1.3 system-ui;letter-spacing:.08em}small{display:block;font-size:12px;letter-spacing:.1em}
-main{width:min(660px,92%);margin:44px auto}h1{font-size:clamp(32px,7vw,48px);letter-spacing:-.06em;margin:6px 0}p,footer{color:#625f58}small,a,#status{color:#295345}
-article{padding:clamp(16px,5vw,34px);background:#fcfbf7;border:1px solid #dedad1;margin:24px 0}
-h2{margin:4px 0 24px}label,fieldset{display:block;margin:20px 0 0;border:none;padding:0;min-width:0}legend{padding:0}section{display:flex;gap:6px}section label{flex:1;position:relative;margin-top:8px}input{position:absolute;opacity:0}span,button{display:block;text-align:center;padding:12px 2px;border:1px solid #cac7bf;cursor:pointer}input:checked+span{background:#295345;color:white}input:focus-visible+span{outline:3px solid #996633}textarea,button{width:100%;font:inherit}textarea{display:block;margin-top:8px;border:1px solid #cac7bf;padding:12px;resize:vertical}button{background:#191917;color:white;font-weight:700;padding:17px}button:disabled{opacity:.55}footer{text-align:center;font-size:14px;margin-top:30px}#error{color:#963c24}
-</style></head><body>
-<header>ILLVII<small>PERFUMERY HOUSE</small></header>
-<main><small>FRAGRANCE FEEDBACK</small><h1>향 시안 피드백</h1>
-<p id="status" role="status">샘플과 함께 받으신 전용 링크로 접속해 주세요.</p>
-<noscript>피드백 작성에는 자바스크립트가 필요합니다.</noscript>
-<form hidden><div id="cards"></div><p>연락처 등 개인정보는 적지 말아 주세요. 보내주신 의견은 향 개발과 수정 방향 검토에 사용합니다. 한 번 제출하면 링크가 닫힙니다.</p>
-<button>피드백 보내기</button><p id="error" role="alert"></p></form>
-<footer>링크나 제출에 문제가 있으신가요?<br><a href="mailto:business@perfumery.kr">business@perfumery.kr</a></footer></main>
+:root{color-scheme:light;--bg:#f2efe9;--paper:#fbfaf7;--ink:#191917;--muted:#69675e;--line:#dedbd2;--green:#26493e;--green-soft:#e9eee8;--gold:#9a835e;--error:#a13d2c}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;min-width:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Pretendard","Noto Sans KR","Apple SD Gothic Neo",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--green);text-underline-offset:4px}
+button,input,textarea{font:inherit;color:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+button{cursor:pointer}
+.shell{width:min(840px,calc(100% - 44px));margin-inline:auto}
+header{border-bottom:1px solid var(--line);background:var(--bg)}
+.header-inner{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px;padding-block:16px}
+.wordmark{display:inline-flex;flex-direction:column;color:var(--ink);text-decoration:none;font-weight:800;line-height:1.23;letter-spacing:.075em;white-space:nowrap;font-size:23px}
+.wordmark span:last-child{font-size:12px;letter-spacing:.09em;margin-top:3px}
+.header-label{color:var(--muted);font-size:12px;font-weight:650}
+main{padding-block:44px 64px}
+.hero{background:var(--paper);border:1px solid var(--line);padding:clamp(24px,5vw,44px);position:relative;overflow:hidden}
+.hero::before{content:"";display:block;width:44px;height:3px;background:var(--green);margin-bottom:25px}
+.eyebrow{margin:0 0 9px;font-size:11px;font-weight:750;letter-spacing:.14em;color:var(--green)}
+h1{font-size:clamp(30px,5.8vw,44px);line-height:1.24;letter-spacing:-.055em;margin:0 0 16px;font-weight:800}
+.hero-copy{color:var(--muted);font-size:15px;line-height:1.85;margin:0;max-width:560px}
+.progress{margin-top:26px;padding-top:19px;border-top:1px solid var(--line)}
+.progress-row{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;font-weight:700;color:var(--muted)}
+.progress-row strong{color:var(--green);font-variant-numeric:tabular-nums}
+.track{height:4px;background:#e4e2da;margin-top:10px;overflow:hidden}
+#bar{height:100%;width:0;background:var(--green);transition:width .2s ease}
+form{margin-top:24px}
+.sample{border:1px solid var(--line);background:var(--paper);margin:0 0 17px;min-width:0}
+.sample-head{padding:20px clamp(18px,4vw,30px);display:flex;align-items:flex-start;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line);background:#f8f7f3}
+.sample-head div{min-width:0}
+.sample-index{color:var(--green);font-size:12px;font-weight:750;letter-spacing:.07em;margin:0 0 3px;font-variant-numeric:tabular-nums}
+h2{font-size:clamp(18px,4.7vw,25px);line-height:1.35;margin:0;letter-spacing:-.035em;font-weight:750;overflow-wrap:anywhere}
+.sample-state{border:1px solid #d9d5ca;color:var(--muted);padding:4px 9px;font-size:11px;white-space:nowrap;font-weight:650;line-height:1.6}
+.sample-state[data-state="complete"]{background:var(--green-soft);border-color:#bfd0c1;color:var(--green)}
+.sample-body{padding:0 clamp(18px,4vw,30px) 28px}
+fieldset{min-width:0;border:0;padding:0;margin:25px 0 0}
+legend,.field-title{padding:0;margin:0;font-weight:740;line-height:1.5;font-size:15px}
+.required{color:var(--green);font-size:11px;font-weight:600;margin-left:5px;white-space:nowrap}
+.options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:11px}
+.options.rating{grid-template-columns:repeat(5,minmax(0,1fr))}
+.option{position:relative;display:block;min-width:0;cursor:pointer}
+.option input{position:absolute;width:1px;height:1px;opacity:0;margin:0;pointer-events:none}
+.option span{display:grid;place-items:center;min-height:46px;border:1px solid #d6d3c9;background:#fffefa;padding:10px 3px;text-align:center;font-size:14px;font-weight:650;line-height:1.35;transition:background .15s,color .15s,border-color .15s}
+.options.rating span{font-size:17px;font-variant-numeric:tabular-nums}
+.option input:checked+span{background:var(--green);border-color:var(--green);color:white}
+.option input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+@media(hover:hover){.option:hover span{border-color:var(--green)}}
+.rating-caption{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--muted);margin-top:6px}
+.comment-fields{border-top:1px solid var(--line);padding-top:3px;margin-top:26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:17px}
+.comment{display:block;min-width:0;margin:17px 0 0}
+.field-title{display:block;font-size:14px}
+.field-hint{font-size:11px;color:var(--muted);font-weight:500}
+textarea{display:block;width:100%;min-width:0;min-height:112px;background:#fffefa;border:1px solid #d6d3c9;border-radius:0;margin-top:9px;padding:12px;resize:vertical;font-size:16px;line-height:1.65}
+textarea::placeholder{color:#858178;font-size:13px}
+.submit-box{border:1px solid var(--line);background:var(--paper);padding:clamp(18px,4vw,28px)}
+.submit-info{margin:0 0 15px;font-size:13px;line-height:1.7;color:var(--muted);text-align:center}
+.primary,.secondary{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;min-height:54px;padding:13px 16px;font-size:15px;font-weight:750;text-decoration:none;border:1px solid var(--green);background:var(--green);color:white;line-height:1.45}
+.primary:hover{background:#19392f}
+.primary:disabled{opacity:.65;cursor:wait}
+.secondary{background:transparent;color:var(--green);border-color:#bfc9be}
+#error{color:var(--error);font-size:13px;text-align:center;margin:11px 0 0}
+#error:empty{display:none}
+footer{padding:24px 0 0;text-align:center;color:var(--muted);font-size:12px;line-height:1.8}
+footer a{display:inline-block;font-weight:600}
+.copy{margin-top:20px;color:var(--muted);font-size:11px}
+.status-actions{margin-top:20px;max-width:280px}
+.complete{text-align:center;border:1px solid var(--line);background:var(--paper);padding:clamp(30px,7vw,60px) clamp(22px,6vw,46px)}
+.completed-mark{display:grid;place-items:center;margin:0 auto 22px;width:64px;height:64px;border:1px solid #b9cabc;background:var(--green-soft);border-radius:50%;color:var(--green);font-size:29px;font-weight:500}
+.complete .eyebrow{margin-bottom:12px}
+.complete h1{margin-bottom:13px}
+.complete p:not(.eyebrow){margin:0;color:var(--muted);line-height:1.8;font-size:15px}
+.complete .primary{margin:26px auto 0;max-width:330px}
+.complete .countdown{font-size:12px!important;margin-top:13px!important;color:var(--green)!important;font-variant-numeric:tabular-nums}
+dialog{position:fixed;inset:0;margin:auto;width:min(360px,calc(100% - 36px));min-width:0;max-width:none;padding:31px 24px;background:var(--paper);border:1px solid #d5d2c8;color:var(--ink);box-shadow:0 25px 80px #151c1640;text-align:center}
+dialog::backdrop{background:#171d18a6}
+.spinner{width:37px;height:37px;margin:0 auto 19px;border:2px solid #dddcd4;border-top-color:var(--green);border-radius:50%;animation:spin .85s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+dialog h2{font-size:21px;margin:0 0 9px}
+dialog p{margin:0;color:var(--muted);font-size:13px;line-height:1.75}
+@media(max-width:560px){
+ .shell{width:calc(100% - 32px)}
+ .header-inner{min-height:64px;padding-block:13px;gap:10px}
+ .wordmark{font-size:20px}.wordmark span:last-child{font-size:11px}
+ .header-label{font-size:11px;white-space:nowrap}
+ main{padding-block:23px 40px}
+ .hero::before{margin-bottom:18px}.hero-copy{font-size:14px}
+ form{margin-top:16px}.sample{margin-bottom:13px}
+ .sample-head{padding-block:16px}.sample-body{padding-bottom:22px}
+ .options{gap:5px}.option span{font-size:13px;min-height:45px}
+ .comment-fields{grid-template-columns:minmax(0,1fr);gap:0}
+ textarea{min-height:93px}
+}
+@media(max-width:340px){.shell{width:calc(100% - 24px)}.header-label{font-size:10px}.wordmark{font-size:18px}.wordmark span:last-child{font-size:10px}.sample-head{gap:8px}.hero{padding:21px 17px}.sample-head,.sample-body{padding-inline:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.spinner{animation:none}#bar,.option span{transition:none}}
+</style>
+</head>
+<body>
+<header>
+<div class="shell header-inner">
+<a class="wordmark" href="/" aria-label="ILLVII Perfumery House 메인 페이지"><span>ILLVII</span><span>PERFUMERY HOUSE</span></a>
+<span class="header-label">향 개발 고객 전용</span>
+</div>
+</header>
+<main class="shell" id="main">
+<div id="evaluation">
+<section class="hero" aria-labelledby="page-title">
+<p class="eyebrow">FRAGRANCE FEEDBACK</p>
+<h1 id="page-title">향 시안 피드백</h1>
+<p class="hero-copy" id="status" role="status">샘플과 함께 받으신 전용 링크로 접속해 주세요.</p>
+<div class="status-actions" id="status-actions" hidden><a class="secondary" href="/">메인 페이지로 이동</a></div>
+<div class="progress" id="progress" hidden>
+<div class="progress-row"><span>시안 평가 진행률</span><strong id="progress-text">0 / 0종</strong></div>
+<div class="track" role="progressbar" aria-label="시안 평가 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="bar"></div></div>
+</div>
+<noscript><p>피드백 작성에는 자바스크립트가 필요합니다.</p></noscript>
+</section>
+<form id="feedback-form" hidden>
+<div id="cards"></div>
+<div class="submit-box">
+<p class="submit-info">보내주신 의견은 향 개발 및 수정 방향 검토에 사용됩니다. 연락처 등 개인정보는 적지 말아 주세요. 제출은 1회만 가능합니다.</p>
+<button type="submit" class="primary" id="submit">피드백 등록하기</button>
+<p id="error" role="alert"></p>
+</div>
+</form>
+</div>
+<section id="completion" class="complete" aria-labelledby="complete-title" hidden>
+<div class="completed-mark" aria-hidden="true">✓</div>
+<p class="eyebrow">FEEDBACK RECEIVED</p>
+<h1 id="complete-title" tabindex="-1">피드백 접수가 완료되었습니다.</h1>
+<p id="complete-copy">소중한 의견을 보내주셔서 감사합니다.<br>남겨주신 내용을 바탕으로 향 개발 방향을 검토하겠습니다.</p>
+<button type="button" class="primary" id="confirm-complete">확인 · 메인 페이지로 이동</button>
+<p class="countdown" id="countdown">5초 후 메인 페이지로 이동합니다.</p>
+</section>
+<footer>
+<div>링크 및 시안 문의</div><a href="mailto:business@perfumery.kr">business@perfumery.kr</a>
+<div class="copy">© ILLVII Perfumery House. All rights reserved.</div>
+</footer>
+</main>
+<dialog id="loading" aria-labelledby="loading-title" aria-describedby="loading-copy">
+<div class="spinner" aria-hidden="true"></div>
+<h2 id="loading-title">피드백 등록 중</h2>
+<p id="loading-copy">시안별 평가를 저장하고 있습니다.<br>잠시만 기다려 주세요.</p>
+</dialog>
 <script>
-const $=s=>document.querySelector(s),form=$('form'),info=$('#status'),button=$('button'),key=location.hash.slice(1);
-let endpoint, samples;
-const messages={done:'이미 접수된 시안입니다. 추가 의견은 아래 이메일로 보내주세요.',expired:'작성 기간이 끝났습니다. 새 링크를 요청해 주세요.',invalid:'사용할 수 없는 링크입니다. 가장 최근에 받은 링크를 확인해 주세요.',saved:'피드백을 받았습니다. 보내주신 의견을 검토하겠습니다. 감사합니다.'};
-function group(i,name,title,items){
- return '<fieldset><legend>'+title+'</legend><section>'+items.map(([v,t])=>'<label><input type="radio" required name="'+name+i+'" value="'+v+'"><span>'+t+'</span></label>').join('')+'</section></fieldset>'
+'use strict';
+const $=s=>document.querySelector(s);
+const form=$('#feedback-form'),info=$('#status'),button=$('#submit'),error=$('#error'),loading=$('#loading');
+const key=location.hash.slice(1);
+let endpoint,samples=[],busy=false,redirectTimer=null,tickTimer=null;
+const messages={
+ done:'이미 접수된 시안입니다. 추가 의견은 아래 이메일로 보내 주세요.',
+ expired:'피드백 작성 기간이 끝났습니다. 새로운 링크를 요청해 주세요.',
+ invalid:'사용할 수 없는 링크입니다. 가장 최근에 받은 링크를 확인해 주세요.'
+};
+function group(i,name,title,items,kind=''){
+ return '<fieldset><legend>'+title+'<span class="required">필수</span></legend><div class="options '+kind+'">'+items.map(([v,t])=>
+ '<label class="option"><input type="radio" required name="'+name+i+'" value="'+v+'"><span>'+t+'</span></label>').join('')+'</div>'+
+ (kind==='rating'?'<div class="rating-caption"><span>1 · 매우 다름</span><span>5 · 매우 가까움</span></div>':'')+'</fieldset>';
+}
+function readAnswers(){
+ const fd=new FormData(form);
+ return samples.map((_,i)=>{const get=k=>String(fd.get(k+i)??'').trim();return {score:Number(get('score')),power:get('power'),next:get('next'),keep:get('keep'),change:get('change')}});
+}
+function updateProgress(){
+ if(!samples.length)return;
+ const answers=readAnswers();
+ let completed=0;
+ answers.forEach((a,i)=>{
+  const field=form.elements['change'+i];
+  field.required=a.next==='조정';
+  const ok=!!(a.score&&a.power&&a.next&&(a.next!=='조정'||a.change));
+  const started=!!(a.score||a.power||a.next||a.keep||a.change);
+  if(ok)completed++;
+  const badge=$('#sample-state-'+i);
+  badge.dataset.state=ok?'complete':started?'started':'empty';
+  badge.textContent=ok?'작성 완료':started?'작성 중':'작성 전';
+ });
+ $('#progress-text').textContent=completed+' / '+samples.length+'종';
+ const percent=Math.round(100*completed/samples.length);
+ $('.track').setAttribute('aria-valuenow',String(percent));$('#bar').style.width=percent+'%';
 }
 function render(list){
- samples=list;
+ if(!Array.isArray(list)||!list.length||list.length>10||list.some(n=>typeof n!=='string'||!n.trim()||n.length>60))throw Error('invalid samples');
+ samples=list;$('#cards').replaceChildren();
  list.forEach((name,i)=>{
- const card=document.createElement('article');
- card.innerHTML='<small>시안 '+(i+1)+' / '+list.length+'</small><h2></h2>'+
- group(i,'score','원하신 향에 얼마나 가까운가요?',[1,2,3,4,5].map(n=>[n,n]))+'<small>1 매우 다름 · 5 매우 가까움</small>'+
+  const card=document.createElement('article');card.className='sample';card.setAttribute('aria-labelledby','sample-'+i);
+  card.innerHTML='<div class="sample-head"><div><p class="sample-index">시안 '+String(i+1).padStart(2,'0')+' / '+String(list.length).padStart(2,'0')+'</p><h2 id="sample-'+i+'"></h2></div><span class="sample-state" id="sample-state-'+i+'">작성 전</span></div><div class="sample-body">'+
+ group(i,'score','원하신 향에 얼마나 가까운가요?',[1,2,3,4,5].map(n=>[n,n]),'rating')+
  group(i,'power','향의 강도는 어땠나요?',['약함','적당함','강함'].map(x=>[x,x]))+
  group(i,'next','어떤 방향이 좋을까요?',[['유지','그대로 유지'],['조정','일부 조정'],['논의','더 논의']])+
- '<label>유지하고 싶은 점 (선택)<textarea name="keep'+i+'" maxlength="700" rows="2"></textarea></label><label>바꾸고 싶은 점 (일부 조정 시 필수)<textarea name="change'+i+'" maxlength="700" rows="3"></textarea></label>';
- card.querySelector('h2').textContent=name;
- $('#cards').append(card);
+ '<div class="comment-fields"><label class="comment"><span class="field-title">유지하고 싶은 점 <span class="field-hint">(선택)</span></span><textarea name="keep'+i+'" maxlength="700" rows="3" placeholder="좋았던 향의 인상, 첫 향 또는 잔향 등"></textarea></label>'+
+ '<label class="comment"><span class="field-title">바꾸고 싶은 점 <span class="field-hint">(일부 조정 시 필수)</span></span><textarea name="change'+i+'" maxlength="700" rows="3" placeholder="강하거나 약하게 하고 싶은 향, 분위기 등"></textarea></label></div></div>';
+  card.querySelector('h2').textContent=name;$('#cards').append(card);
  });
- info.textContent='샘플 라벨을 확인하고 첫 향과 잔향을 떠올려 주세요. 각 시안의 세 가지 질문에 답한 뒤 한 번에 보내주세요.';
- form.hidden=false
+ info.textContent='받으신 샘플의 라벨을 확인하고, 첫 향과 잔향을 충분히 느낀 뒤 평가해 주세요. 각 시안에 대한 의견을 한 번에 보내실 수 있습니다.';
+ $('#status-actions').hidden=true;form.hidden=false;$('#progress').hidden=false;updateProgress();
+}
+async function fetchTimeout(url,options={}){
+ const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),30000);
+ try{const res=await fetch(url,{...options,signal:controller.signal,referrerPolicy:'no-referrer'});if(!res.ok)throw Error('request failed');return await res.json()}finally{clearTimeout(timeout)}
 }
 async function request(action,answers){
- const res=await fetch(endpoint,{method:'POST',credentials:'omit',body:JSON.stringify({key,action,answers}),signal:AbortSignal.timeout(30000)});
- const data=await res.json();
- if(action==='load'&&data.status==='open')return render(data.samples);
- if(!Object.hasOwn(messages,data.status))throw Error();
- form.hidden=true;info.textContent=messages[data.status];window.scrollTo(0,0)
+ const data=await fetchTimeout(endpoint,{method:'POST',credentials:'omit',body:JSON.stringify({key,action,answers})});
+ if(action==='load'&&data.status==='open'){render(data.samples);return}
+ if(action==='save'&&(data.status==='saved'||data.status==='done')){return showCompletion(data.status)}
+ if(Object.hasOwn(messages,data.status)){
+  if(action==='save'){error.textContent=messages[data.status];return}
+  info.textContent=messages[data.status];$('#status-actions').hidden=false;return
+ }
+ throw Error('unexpected response');
+}
+function openLoading(){
+ busy=true;button.disabled=true;button.textContent='등록 중…';form.setAttribute('aria-busy','true');
+ if(typeof loading.showModal==='function')loading.showModal();else loading.setAttribute('open','');
+}
+function closeLoading(){
+ if(typeof loading.close==='function'&&loading.open)loading.close();else loading.removeAttribute('open');
+ busy=false;button.disabled=false;button.textContent='피드백 등록하기';form.removeAttribute('aria-busy');
+}
+loading.addEventListener('cancel',e=>e.preventDefault());
+function goHome(){clearTimeout(redirectTimer);clearInterval(tickTimer);location.replace('/')}
+$('#confirm-complete').addEventListener('click',goHome);
+function showCompletion(status){
+ closeLoading();$('#evaluation').hidden=true;$('#completion').hidden=false;
+ if(status==='done')$('#complete-copy').textContent='이미 접수된 피드백입니다. 중복 등록되지 않았습니다. 보내주신 의견을 검토하겠습니다.';
+ window.scrollTo({top:0,behavior:'instant'});$('#complete-title').focus({preventScroll:true});
+ let remaining=5;$('#countdown').textContent=remaining+'초 후 메인 페이지로 이동합니다.';
+ tickTimer=setInterval(()=>{remaining=Math.max(1,remaining-1);$('#countdown').textContent=remaining+'초 후 메인 페이지로 이동합니다.'},1000);
+ redirectTimer=setTimeout(goHome,5000);
 }
 async function start(){
  info.textContent='시안 정보를 확인하고 있습니다…';
- try{endpoint=(await (await fetch('./endpoint.json',{cache:'no-store'})).json()).url;
- if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(endpoint))throw Error();
- await request('load')}catch{info.textContent='시안을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.'}
+ try{endpoint=(await fetchTimeout('./endpoint.json',{cache:'no-store'})).url;
+ if(typeof endpoint!=='string'||!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(endpoint))throw Error('endpoint');
+ await request('load')}catch{info.textContent='시안을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.';$('#status-actions').hidden=false}
 }
-form.onsubmit=async e=>{
- e.preventDefault();if(button.disabled)return;
- const fd=new FormData(form),answers=samples.map((_,i)=>{const get=k=>fd.get(k+i).trim();return {score:Number(get('score')),power:get('power'),next:get('next'),keep:get('keep'),change:get('change')}});
+form.addEventListener('input',updateProgress);
+form.addEventListener('change',updateProgress);
+form.addEventListener('submit',async e=>{
+ e.preventDefault();if(busy||!samples.length)return;error.textContent='';updateProgress();
+ if(!form.reportValidity())return;
+ const answers=readAnswers();
  const missing=answers.findIndex(x=>x.next==='조정'&&!x.change);
- if(missing>=0){$('#error').textContent='조정하고 싶은 부분을 적어 주세요.';form.elements['change'+missing].focus();return}
- button.disabled=true;button.textContent='보내는 중…';$('#error').textContent='';
- try{await request('save',answers)}catch{$('#error').textContent='접수 여부를 확인하지 못했습니다. 입력한 내용은 그대로 유지됩니다. 다시 보내 주세요.'}
- finally{button.disabled=false;button.textContent='피드백 보내기'}
-};
+ if(missing>=0){error.textContent='조정하고 싶은 부분을 적어 주세요.';form.elements['change'+missing].focus();return}
+ openLoading();
+ try{await request('save',answers)}catch{error.textContent='접수 결과를 확인하지 못했습니다. 입력 내용은 유지됩니다. 잠시 후 다시 등록해 주세요.'}
+ finally{if(busy)closeLoading()}
+});
 if(/^[a-f0-9]{64}$/.test(key))start();
-window.onhashchange=()=>location.reload();
-</script></body></html>
+else if(key){info.textContent=messages.invalid;$('#status-actions').hidden=false}
+else $('#status-actions').hidden=false;
+window.addEventListener('hashchange',()=>location.reload());
+</script>
+</body></html>
