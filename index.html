@@ -567,7 +567,13 @@
   :root{--illvii-mobile-header-height:calc(69px + env(safe-area-inset-top,0px));scroll-padding-top:calc(var(--illvii-mobile-header-height) + 8px)}
   .illvii-site-header{position:fixed;inset:0 0 auto 0;box-sizing:border-box;height:var(--illvii-mobile-header-height);background:#f3f0e9;-webkit-backdrop-filter:none;backdrop-filter:none;padding-top:env(safe-area-inset-top,0px)}
   .illvii-site-header>div{box-sizing:border-box;height:68px;padding-block:14px;align-items:center}
-  .illvii-site-header[data-scrolled]>div{padding-block:19px 9px}
+  .illvii-site-header>div{transform:translateY(var(--brand-offset,0px))}
+  .cx-showcase-card{padding:16px;gap:14px}
+  .cx-showcase-card .cx-showcase-label{margin-bottom:7px;line-height:1.4;letter-spacing:.09em}
+  .cx-showcase-card h3{line-height:1.35;margin-bottom:7px}
+  .cx-showcase-card h3,.cx-showcase-card p{word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
+  .cx-showcase-card p{line-height:1.65}
+  @media(max-width:374px){.cx-showcase-card{padding:12px;gap:12px}.cx-showcase-card figure{width:76px;flex-basis:76px;height:104px}}
   .illvii-header-spacer{display:block;height:var(--illvii-mobile-header-height);flex:none}
   #custom-fragrance,#fragrance-library{scroll-margin-top:0}
 }
@@ -614,14 +620,24 @@
 (() => {
   const header = document.querySelector('.illvii-site-header');
   const mobile = matchMedia('(max-width:639px)');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  let frame = 0, previous = -1;
   function alignHeader() {
-    const active = mobile.matches && window.scrollY > 24;
-    if (header.hasAttribute('data-scrolled') !== active)
-      header.toggleAttribute('data-scrolled', active);
+    frame = 0;
+    const ratio = Math.max(0, Math.min(1, window.scrollY / 96));
+    const offset = mobile.matches ? (reduce.matches ? 3 : Math.round(5 * ratio * ratio * (3 - 2 * ratio))) : 0;
+    if (previous !== offset) {
+      header.style.setProperty('--brand-offset', offset + 'px');
+      previous = offset;
+    }
   }
-  window.addEventListener('scroll', alignHeader, {passive:true});
-  window.addEventListener('pageshow', alignHeader);
-  window.addEventListener('resize', alignHeader, {passive:true});
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(alignHeader);
+  }
+  window.addEventListener('scroll', schedule, {passive:true});
+  window.addEventListener('pageshow', schedule);
+  window.addEventListener('resize', schedule, {passive:true});
+  reduce.addEventListener?.('change', schedule);
   alignHeader();
 })();
 </script>
