@@ -630,7 +630,7 @@
   function alignHeader() {
     frame = 0;
     const ratio = Math.max(0, Math.min(1, window.scrollY / 96));
-    const offset = mobile.matches ? (reduce.matches ? 3 : Math.round(5 * ratio * ratio * (3 - 2 * ratio))) : 0;
+    const offset = mobile.matches ? (reduce.matches ? 0 : Math.round(2 * ratio * ratio * (3 - 2 * ratio))) : 0;
     if (previous !== offset) {
       header.style.setProperty('--brand-offset', offset + 'px');
       previous = offset;
