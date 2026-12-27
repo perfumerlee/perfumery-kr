@@ -567,6 +567,7 @@
   :root{--illvii-mobile-header-height:calc(69px + env(safe-area-inset-top,0px));scroll-padding-top:calc(var(--illvii-mobile-header-height) + 8px)}
   .illvii-site-header{position:fixed;inset:0 0 auto 0;box-sizing:border-box;height:var(--illvii-mobile-header-height);background:#f3f0e9;-webkit-backdrop-filter:none;backdrop-filter:none;padding-top:env(safe-area-inset-top,0px)}
   .illvii-site-header>div{box-sizing:border-box;height:68px;padding-block:14px;align-items:center}
+  .illvii-site-header[data-scrolled]>div{padding-block:19px 9px}
   .illvii-header-spacer{display:block;height:var(--illvii-mobile-header-height);flex:none}
   #custom-fragrance,#fragrance-library{scroll-margin-top:0}
 }
@@ -609,6 +610,21 @@
   </div>
 </header>
 <div class="illvii-header-spacer" aria-hidden="true"></div>
+<script id="mobile-header-alignment">
+(() => {
+  const header = document.querySelector('.illvii-site-header');
+  const mobile = matchMedia('(max-width:639px)');
+  function alignHeader() {
+    const active = mobile.matches && window.scrollY > 24;
+    if (header.hasAttribute('data-scrolled') !== active)
+      header.toggleAttribute('data-scrolled', active);
+  }
+  window.addEventListener('scroll', alignHeader, {passive:true});
+  window.addEventListener('pageshow', alignHeader);
+  window.addEventListener('resize', alignHeader, {passive:true});
+  alignHeader();
+})();
+</script>
 
 <main>
 
