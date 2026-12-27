@@ -561,20 +561,26 @@
 .illvii-header-brand{display:inline-flex;align-items:baseline;gap:.3em;min-width:0;flex-shrink:0;font-size:clamp(17px,1.6vw,22px);font-weight:800;letter-spacing:.055em;line-height:1.14;text-decoration:none;white-space:nowrap}
 @media(max-width:479px){.illvii-header-brand{flex-direction:column;align-items:flex-start;gap:3px;letter-spacing:.065em;font-size:clamp(16px,4.5vw,20px);line-height:1.05}.illvii-header-brand .illvii-header-sub{font-size:clamp(11.5px,3.05vw,14px);letter-spacing:.035em;line-height:1.15}}
 @media(max-width:479px){.illvii-site-header a.inline-flex{width:clamp(70px,21.5vw,86px)}}
-/* A fixed mobile header is independent of the document's sticky scroll position. */
-.illvii-header-spacer{display:none}
+/* Keep the header in flow; reserve its height only once. */
 @media(max-width:639px){
-  :root{--illvii-mobile-header-height:calc(69px + env(safe-area-inset-top,0px));scroll-padding-top:calc(var(--illvii-mobile-header-height) + 8px)}
-  .illvii-site-header{position:fixed;inset:0 0 auto 0;box-sizing:border-box;height:var(--illvii-mobile-header-height);background:#f3f0e9;-webkit-backdrop-filter:none;backdrop-filter:none;padding-top:env(safe-area-inset-top,0px)}
-  .illvii-site-header>div{box-sizing:border-box;height:68px;padding-block:14px;align-items:center}
-  .illvii-site-header>div{transform:translateY(var(--brand-offset,0px))}
+  :root{scroll-padding-top:calc(77px + env(safe-area-inset-top,0px))}
+  header.illvii-site-header{position:sticky;top:0;box-sizing:border-box;background:#f3f0e9;-webkit-backdrop-filter:none;backdrop-filter:none;padding-top:env(safe-area-inset-top,0px)}
+  .illvii-site-header>div{box-sizing:border-box;min-height:68px;padding-block:14px;align-items:center;transform:translateY(var(--brand-offset,0px))}
+  .illvii-site-header .illvii-header-brand{max-width:100%}
+  main>section:first-child>.grid,.cx-showcase-grid,.fd-panel,#contact>.grid{grid-template-columns:minmax(0,1fr)}
+  .fd-panel>*,.cx-showcase-grid>*,#contact>.grid>*,#leadForm .grid>*{min-width:0}
+  .fd-list a{overflow-wrap:anywhere}
+  #contact h2 span{white-space:normal;word-break:keep-all}
+  #contact h2{font-size:min(2.15rem,8.7vw)}
+  main>section:first-child .hero-title{font-size:min(3.6rem,14.5vw)}
+  main>section:first-child p{word-break:keep-all;overflow-wrap:anywhere}
+  @media(max-width:359px){.illvii-site-header .illvii-header-sub{font-size:10.5px;letter-spacing:.015em}}
   .cx-showcase-card{padding:16px;gap:14px}
   .cx-showcase-card .cx-showcase-label{margin-bottom:7px;line-height:1.4;letter-spacing:.09em}
   .cx-showcase-card h3{line-height:1.35;margin-bottom:7px}
   .cx-showcase-card h3,.cx-showcase-card p{word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
   .cx-showcase-card p{line-height:1.65}
   @media(max-width:374px){.cx-showcase-card{padding:12px;gap:12px}.cx-showcase-card figure{width:76px;flex-basis:76px;height:104px}}
-  .illvii-header-spacer{display:block;height:var(--illvii-mobile-header-height);flex:none}
   #custom-fragrance,#fragrance-library{scroll-margin-top:0}
 }
 @media(max-width:359px){.illvii-site-header>div{padding-inline:16px}}
@@ -600,7 +606,7 @@
 </dialog>
 
 
-<header class="illvii-site-header sticky top-0 z-50 border-b border-line bg-base/95 backdrop-blur">
+<header class="illvii-site-header sm:sticky top-0 z-50 border-b border-line bg-base/95 backdrop-blur">
   <div class="mx-auto flex max-w-[1320px] items-center justify-between gap-2 px-5 py-3 sm:gap-4 sm:py-4 lg:px-8">
     <div class="flex min-w-0 items-center gap-3">
       <a href="#" class="illvii-header-brand" aria-label="ILLVII PERFUMERY HOUSE"><span>ILLVII</span> <span class="illvii-header-sub">PERFUMERY HOUSE</span></a>
@@ -615,7 +621,6 @@
     </div>
   </div>
 </header>
-<div class="illvii-header-spacer" aria-hidden="true"></div>
 <script id="mobile-header-alignment">
 (() => {
   const header = document.querySelector('.illvii-site-header');
