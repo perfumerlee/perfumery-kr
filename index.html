@@ -611,7 +611,9 @@
 .kr-foot nav a,.kr-foot nav button{display:block;padding:10px 0}
 .kr-foot nav button{justify-self:start}
 .kr-foot nav span{font-size:12px}
-.kr-foot-end span{max-width:210px}
+.kr-foot-end{flex-wrap:wrap;gap:4px 12px}
+.kr-foot-end span{white-space:nowrap;font-size:clamp(11px,3vw,12px)}
+.kr-foot-end a{margin-left:auto}
 }
 @media(max-width:359px){.kr-foot{font-size:12px;padding-inline:16px}.kr-foot dl{gap:7px 8px}}
 </style>
