@@ -557,6 +557,11 @@
 </style>
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=20261227">
 <link rel="stylesheet" href="/assets/fragrance-library.css?v=1">
+<style id="illvii-header-wordmark">
+.illvii-header-brand{display:inline-flex;align-items:baseline;gap:.3em;min-width:0;flex-shrink:0;font-size:clamp(17px,1.6vw,22px);font-weight:800;letter-spacing:.055em;line-height:1.14;text-decoration:none;white-space:nowrap}
+@media(max-width:479px){.illvii-header-brand{flex-direction:column;align-items:flex-start;gap:3px;letter-spacing:.065em;font-size:clamp(16px,4.5vw,20px);line-height:1.05}.illvii-header-brand .illvii-header-sub{font-size:clamp(11.5px,3.05vw,14px);letter-spacing:.035em;line-height:1.15}}
+@media(max-width:479px){.illvii-site-header a.inline-flex{width:clamp(70px,21.5vw,86px)}}
+</style>
 </head>
 
 <body class="font-sans text-ink antialiased">
@@ -578,10 +583,10 @@
 </dialog>
 
 
-<header class="sticky top-0 z-50 border-b border-line bg-base/95 backdrop-blur">
+<header class="illvii-site-header sticky top-0 z-50 border-b border-line bg-base/95 backdrop-blur">
   <div class="mx-auto flex max-w-[1320px] items-center justify-between gap-2 px-3 py-3 sm:gap-4 sm:px-5 sm:py-4 lg:px-8">
     <div class="flex min-w-0 items-center gap-3">
-      <a href="#" class="min-w-0 text-[10px] font-extrabold leading-tight tracking-[.06em] sm:text-sm sm:tracking-[.14em]">ILLVII PERFUMERY HOUSE</a>
+      <a href="#" class="illvii-header-brand" aria-label="ILLVII PERFUMERY HOUSE"><span>ILLVII</span> <span class="illvii-header-sub">PERFUMERY HOUSE</span></a>
       <span class="hidden border-l border-line pl-3 text-[10px] font-semibold tracking-[.16em] text-muted xl:inline">SINCE 2014</span>
     </div>
     <div class="flex shrink-0 items-center gap-2 sm:gap-4 lg:gap-6">
