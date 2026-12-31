@@ -617,6 +617,13 @@
 }
 @media(max-width:359px){.kr-foot{font-size:12px;padding-inline:16px}.kr-foot dl{gap:7px 8px}}
 </style>
+  <style id="inquiry-submit-contrast">
+    /* The theme's "base" is also a color. Keep this CTA independent of text-base. */
+    #leadForm #submitBtn{background-color:#fff;color:#171717}
+    #leadForm #submitBtn:not(:disabled):hover{background-color:#e8e4db;color:#171717}
+    #leadForm #submitBtn:focus-visible{outline:2px solid #fff;outline-offset:4px}
+    #leadForm #submitBtn:disabled{background-color:#bfbcb5;color:#343434;opacity:1}
+  </style>
 </head>
 
 <body class="font-sans text-ink antialiased">
@@ -1273,7 +1280,7 @@
 
         <div class="pt-6">
           <button id="submitBtn" type="submit"
-            class="w-full min-h-[56px] bg-white px-6 py-4 text-base font-semibold text-ink transition disabled:cursor-not-allowed disabled:opacity-50 md:w-auto md:min-h-0 md:py-3.5 md:text-sm">
+            class="w-full min-h-[56px] px-6 py-4 text-[16px] leading-6 font-semibold transition-colors disabled:cursor-not-allowed md:w-auto md:min-h-0 md:py-3.5 md:text-sm">
             제작 상담 보내기
           </button>
           <p class="mt-4 text-center text-xs leading-5 text-white/40 md:mt-3 md:text-left">
